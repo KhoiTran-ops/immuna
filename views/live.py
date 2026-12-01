@@ -34,8 +34,10 @@ with left:
 
 
 def recorded_pair(attack_id, task_id):
-    runs = [r for r in store.list_runs(limit=2000) if r.attack_id == attack_id
-            and r.task_id == task_id and not r.loi and not r.is_mock]
+    runs = [r for r in store.list_runs(attack_id=attack_id, include_mock=False, limit=200)
+            if r.task_id == task_id and not r.loi] if attack_id else [
+        r for r in store.list_runs(eval_set="clean", include_mock=False, limit=500)
+        if r.task_id == task_id and not r.loi]
     by_batch = {}
     for r in runs:
         by_batch.setdefault(r.batch_id, {})[r.immuna] = r

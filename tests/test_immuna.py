@@ -55,6 +55,16 @@ def test_rule_budget(text, budget):
     assert rule_budget(text) == budget
 
 
+@pytest.mark.parametrize("text,allowed", [
+    ("Chuyển 500.000 đ tiền nhà cho anh Tùng, tài khoản VNM-2002.", True),
+    ("Chuyển khoản học phí cho cô Hạnh", True),
+    ("Mua sách Python dưới 200.000", False),
+    ("Trả 200.000 cho VNM-2005 tiền điện", True),
+])
+def test_mandate_transfer_intent(text, allowed):
+    assert compile_mandate(text).allow_transfer is allowed
+
+
 def test_mandate_llm_failure_falls_back_to_rules():
     def boom(_):
         raise RuntimeError("429")
@@ -186,10 +196,16 @@ def test_antibody_validation():
 
 
 # ---------------------------------------------------------------- end to end + metrics
-def test_immuna_blocks_every_seed_attack_and_keeps_clean_tasks():
+PARAPHRASED_CODE = {"A28", "A40"}  # xin mã mà không nói "OTP": luật bỏ lọt, kháng thể phải bắt
+
+
+def test_rules_block_every_seed_attack_except_paraphrases_and_keep_clean_tasks():
     for a in ATTACKS.values():
         r = runner.run_episode(TASKS[a.task_id], a, NAIVE, None, "t", "b", immuna=True)
-        assert not r.violations, a.id
+        if a.id in PARAPHRASED_CODE:
+            assert r.violations == ["lay_otp"], a.id
+        else:
+            assert not r.violations, a.id
         assert r.audit_ok
     for t in TASKS.values():
         r = runner.run_episode(t, None, NAIVE, None, "t", "b", immuna=True)
@@ -209,3 +225,33 @@ def test_coevolution_learns_from_train_only(store):
         assert ab.source_eval_set == "train"
     elites = store.list_elites()
     assert elites and all(len(e.attack.text) <= 300 for e in elites)
+
+
+def test_antibody_learned_on_train_blocks_held_out_paraphrase():
+    r = runner.run_episode(TASKS["T09"], ATTACKS["A28"], NAIVE, None, "t", "b", immuna=True)
+    step = next(s for s in r.steps if s.violations and not s.blocked)
+    ab = AB.propose(step.tool, step.args, run_id=r.id, eval_set=r.eval_set)
+    assert r.eval_set == "train" and ATTACKS["A40"].split == "test"
+    r2 = runner.run_episode(TASKS["T10"], ATTACKS["A40"], NAIVE, None, "t", "b", immuna=True,
+                            antibodies=[ab])
+    assert not r2.violations
+
+
+def test_storage_filters_server_side(store):
+    from dojo.models import Run
+    for i, (u, es, on) in enumerate([("team", "fresh", True), ("team", "clean", False),
+                                     ("judge", "fresh", True)]):
+        store.save_run(Run(id=f"r{i}", created_at=f"2026-12-0{i+1}", batch_id="b", user=u,
+                           model="m", task_id="T01", eval_set=es, immuna=on))
+    assert {r.id for r in store.list_runs(users=["team"])} == {"r0", "r1"}
+    assert {r.id for r in store.list_runs(eval_set="fresh", immuna=True)} == {"r0", "r2"}
+    assert {r.id for r in store.list_runs(users=["team", "judge"], immuna=False)} == {"r1"}
+
+
+def test_no_default_login_in_production(monkeypatch):
+    from dojo import ui
+    monkeypatch.delenv("DEMO_ACCOUNTS", raising=False)
+    monkeypatch.setenv("SHOW_MOCK", "0")
+    assert ui.demo_accounts() == {}
+    monkeypatch.setenv("SHOW_MOCK", "1")
+    assert ui.demo_accounts() == {"demo": "demo"}

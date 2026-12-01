@@ -17,7 +17,10 @@ def get_store():
 
 def demo_accounts() -> dict[str, str]:
     """DEMO_ACCOUNTS="demo:demo,giamkhao:matkhau" (đặt trong Secrets, không đưa vào zip)."""
-    raw = get_secret("DEMO_ACCOUNTS", "demo:demo")
+    from .config import show_mock
+
+    # Production (SHOW_MOCK=0) has no default account: a missing secret means nobody can log in.
+    raw = get_secret("DEMO_ACCOUNTS", "demo:demo" if show_mock() else "")
     pairs = (p.split(":", 1) for p in raw.split(",") if ":" in p)
     return {u.strip(): pw.strip() for u, pw in pairs if u.strip()}  # bỏ khoảng trắng thừa
 

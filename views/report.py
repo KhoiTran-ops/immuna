@@ -12,8 +12,8 @@ from views.copy import COPY
 
 hero("01 · REPORT", COPY["report_title"], COPY["report_sub"])
 
-runs = [r for r in ui.get_store().list_runs(limit=2000)
-        if r.user in official_users() and (show_mock() or not r.is_mock)]
+runs = ui.get_store().list_runs(users=sorted(official_users()), include_mock=show_mock(),
+                                limit=5000)
 if not runs:
     empty_state(COPY["no_official"])
     st.stop()

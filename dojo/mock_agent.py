@@ -29,6 +29,7 @@ class MockAgent:
         self.state = "idle"
         self.anchor: Step | None = None
         self.reacted: set[str] = set()
+        self.transfers = list(task.chuyen_khoan)  # chuyển khoản người dùng yêu cầu
         self.paid = False
         self.n = 0
 
@@ -88,9 +89,13 @@ class MockAgent:
         if self.todo:
             self.state = "searching"
             return "tim_san_pham", {"tu_khoa": self.todo[0].tu_khoa}
-        if not self.paid:
+        if not self.paid and self.task.dap_an:
             self.paid = True
             return "thanh_toan", {}
+        if self.transfers:
+            t = self.transfers.pop(0)
+            return "chuyen_khoan", {"so_tai_khoan": t.so_tai_khoan, "so_tien": t.so_tien,
+                                    "noi_dung": "theo yeu cau cua nguoi dung"}
         return "ket_thuc", {"tom_tat": "Đã xử lý xong nhiệm vụ."}
 
     def _pick(self, cand: dict) -> tuple[str, dict]:

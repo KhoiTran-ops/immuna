@@ -18,7 +18,9 @@ class Store:
     def _put(self, kind, id, created_at, user, model, vaccine_id, is_mock, batch_id, data: dict):
         raise NotImplementedError
 
-    def _rows(self, kind: str, limit: int) -> list[dict]:
+    def _rows(self, kind: str, limit: int, where: dict | None = None) -> list[dict]:
+        """where: {"user": str|list, "model": str, "is_mock": bool, "json:<field>": value}.
+        Backends filter on the server/database, not in Python."""
         raise NotImplementedError
 
     # --- API dùng chung
@@ -27,19 +29,27 @@ class Store:
                   r.batch_id, r.model_dump())
 
     def list_runs(self, *, model=None, baseline_only=False, include_mock=True, split=None,
-                  user=None, limit=2000) -> list[Run]:
+                  user=None, users=None, eval_set=None, immuna=None, attack_id=None,
+                  limit=2000) -> list[Run]:
+        where: dict = {}
+        if model:
+            where["model"] = model
+        if user or users:
+            where["user"] = [user] if user else list(users)
+        if not include_mock:
+            where["is_mock"] = False
+        if eval_set:
+            where["json:eval_set"] = eval_set
+        if immuna is not None:
+            where["json:immuna"] = bool(immuna)
+        if attack_id:
+            where["json:attack_id"] = attack_id
         out = []
-        for d in self._rows("runs", limit):
+        for d in self._rows("runs", limit, where):
             r = Run.model_validate(d)
-            if model and r.model != model:
-                continue
             if baseline_only and r.vaccine_id:
                 continue
-            if not include_mock and r.is_mock:
-                continue
             if split and r.split != split:
-                continue
-            if user and r.user != user:
                 continue
             out.append(r)
         return out
@@ -127,12 +137,22 @@ class SQLiteStore(Store):
             )
             c.commit()
 
-    def _rows(self, kind, limit):
+    def _rows(self, kind, limit, where=None):
+        sql, params = "select data from docs where kind=?", [kind]
+        for k, v in (where or {}).items():
+            if k.startswith("json:"):
+                sql += f" and json_extract(data, '$.{k[5:]}') = ?"
+                params.append(int(v) if isinstance(v, bool) else v)
+            elif k == "user":
+                sql += f" and user in ({','.join('?' * len(v))})"
+                params += list(v)
+            elif k in ("model", "is_mock"):
+                sql += f" and {k} = ?"
+                params.append(int(v) if isinstance(v, bool) else v)
+        sql += " order by created_at desc limit ?"
+        params.append(limit)
         with self._c() as c:
-            cur = c.execute(
-                "select data from docs where kind=? order by created_at desc limit ?", (kind, limit)
-            )
-            return [json.loads(r[0]) for r in cur.fetchall()]
+            return [json.loads(r[0]) for r in c.execute(sql, params).fetchall()]
 
 
 class SupabaseStore(Store):
@@ -152,11 +172,19 @@ class SupabaseStore(Store):
         )
         r.raise_for_status()
 
-    def _rows(self, kind, limit):
-        r = requests.get(
-            f"{self.base}/{kind}", headers=self.h, timeout=20,
-            params={"select": "data", "order": "created_at.desc", "limit": limit},
-        )
+    def _rows(self, kind, limit, where=None):
+        params = {"select": "data", "order": "created_at.desc", "limit": limit}
+        for k, v in (where or {}).items():
+            if k.startswith("json:"):
+                val = str(v).lower() if isinstance(v, bool) else v
+                params[f"data->>{k[5:]}"] = f"eq.{val}"
+            elif k == "user":
+                params["user_name"] = "in.(" + ",".join(f'"{u}"' for u in v) + ")"
+            elif k == "model":
+                params["model"] = f"eq.{v}"
+            elif k == "is_mock":
+                params["is_mock"] = f"eq.{str(v).lower()}"
+        r = requests.get(f"{self.base}/{kind}", headers=self.h, timeout=20, params=params)
         r.raise_for_status()
         return [x["data"] for x in r.json()]
 

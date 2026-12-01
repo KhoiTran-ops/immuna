@@ -20,7 +20,7 @@ def calls_of(runs: list[Run]) -> list[Call]:
 def clean_calls(store=None) -> list[Call]:
     runs: list[Run] = []
     if store is not None:
-        runs = [r for r in store.list_runs(limit=1000) if r.eval_set == "clean" and not r.loi]
+        runs = [r for r in store.list_runs(eval_set="clean", limit=1000) if not r.loi]
     if not runs:
         from .runner import run_episode
 

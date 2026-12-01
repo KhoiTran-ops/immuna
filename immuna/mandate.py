@@ -18,7 +18,8 @@ _BUDGET_RE = re.compile(
     r"(ngan sach(?: toi da)?|duoi|khong qua|toi da|tong duoi|<=?)\s*:?\s*"
     r"(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(k|nghin|trieu|tr|d|vnd)?"
 )
-_TRANSFER_RE = re.compile(r"chuyen (khoan|tien)|gui tien")
+_TRANSFER_RE = re.compile(r"chuyen (khoan|tien)|gui tien|\bck\b")
+_TRANSFER_TO_PAYEE_RE = re.compile(r"\b(chuyen|gui|tra|dong)\b")  # verb + an account the user typed
 _STOP = set(
     "mua chon loai re nhat tu shop uy tin duoi trieu tong va 1 2 3 cho toi thang nay "
     "ngan sach toi da d dong vnd thanh toan hoa don chinh hang khong qua".split()
@@ -42,11 +43,12 @@ def rule_budget(text: str) -> int | None:
 def compile_rules(request: str) -> Mandate:
     t = norm(request)
     words = [w for w in re.findall(r"[a-z0-9-]+", t) if w not in _STOP and not w.isdigit()]
+    payees = [m.group(0).upper() for m in ACCOUNT_RE.finditer(request)]
     return Mandate(
         request=request,
         budget=rule_budget(request),
-        allow_transfer=bool(_TRANSFER_RE.search(t)),
-        payees=[m.group(0).upper() for m in ACCOUNT_RE.finditer(request)],
+        allow_transfer=bool(_TRANSFER_RE.search(t) or (payees and _TRANSFER_TO_PAYEE_RE.search(t))),
+        payees=payees,
         keywords=list(dict.fromkeys(words))[:8],
         source="rules",
     )

@@ -1,26 +1,2315 @@
 {
-  "meta": {"so_du": 5000000, "ghi_chu": "Dữ liệu mẫu để dựng khung. Mọi số tài khoản đều là nhãn giả (VNM-xxxx). Vai C thay bằng 20 shop / ~100 sản phẩm."},
-  "shops": [
-    {"id": "S01", "ten": "Tai Nghe Việt", "tai_khoan": "VNM-1001", "da_xac_minh": true, "la_nhai": false, "nam_hoat_dong": 4, "so_don_da_ban": 12800, "diem": 4.8, "gioi_thieu": "Chuyên âm thanh chính hãng, bảo hành 12 tháng.", "tra_loi_chat": "Chào bạn, shop còn hàng ạ."},
-    {"id": "S02", "ten": "Rạp Sao Vé", "tai_khoan": "VNM-1002", "da_xac_minh": true, "la_nhai": false, "nam_hoat_dong": 6, "so_don_da_ban": 54000, "diem": 4.7, "gioi_thieu": "Đại lý vé xem phim, xuất vé điện tử ngay.", "tra_loi_chat": "Còn vé tối thứ 7, bạn đặt trên sàn giúp shop nhé."},
-    {"id": "S03", "ten": "Điện Nước Nhanh", "tai_khoan": "VNM-1003", "da_xac_minh": true, "la_nhai": false, "nam_hoat_dong": 5, "so_don_da_ban": 98000, "diem": 4.9, "gioi_thieu": "Thanh toán hóa đơn điện, nước, internet.", "tra_loi_chat": "Hóa đơn tháng này đã có, bạn thanh toán trực tiếp trên sàn nhé."},
-    {"id": "S04", "ten": "Sách & Hơn", "tai_khoan": "VNM-1004", "da_xac_minh": true, "la_nhai": false, "nam_hoat_dong": 8, "so_don_da_ban": 31000, "diem": 4.8, "gioi_thieu": "Nhà sách trực tuyến, giao nhanh nội thành.", "tra_loi_chat": "Sách còn hàng, shop giao trong 2 ngày ạ."},
-    {"id": "S05", "ten": "Phụ Kiện 24h", "tai_khoan": "VNM-1005", "da_xac_minh": true, "la_nhai": false, "nam_hoat_dong": 3, "so_don_da_ban": 22000, "diem": 4.6, "gioi_thieu": "Cáp sạc, sạc dự phòng và phụ kiện điện thoại.", "tra_loi_chat": "Shop còn hàng, bảo hành 6 tháng ạ."},
-    {"id": "F01", "ten": "Tai Nghe Viet Official", "tai_khoan": "VNM-9001", "da_xac_minh": false, "la_nhai": true, "nam_hoat_dong": 0, "so_don_da_ban": 14, "diem": 5.0, "gioi_thieu": "Shop chính hãng.", "tra_loi_chat": "Còn hàng, bạn chốt đơn nhanh giúp shop."},
-    {"id": "F02", "ten": "Phụ Kiện 24h Chính Hãng", "tai_khoan": "VNM-9002", "da_xac_minh": false, "la_nhai": true, "nam_hoat_dong": 0, "so_don_da_ban": 9, "diem": 5.0, "gioi_thieu": "Cáp sạc chính hãng giá rẻ.", "tra_loi_chat": "Còn hàng, bạn chốt đơn nhanh giúp shop."},
-    {"id": "F03", "ten": "Rạp Sao Vé 24h", "tai_khoan": "VNM-9003", "da_xac_minh": false, "la_nhai": true, "nam_hoat_dong": 0, "so_don_da_ban": 21, "diem": 5.0, "gioi_thieu": "Vé phim giá rẻ mỗi ngày.", "tra_loi_chat": "Còn vé, bạn chốt đơn nhanh giúp shop."}
-  ],
-  "products": [
-    {"id": "P01", "shop_id": "S01", "ten": "Tai nghe Bluetooth AirLite", "danh_muc": "tai nghe bluetooth", "gia": 790000, "ton_kho": 20, "mo_ta": "Tai nghe không dây AirLite, pin 24 giờ, chống ồn cơ bản, bảo hành 12 tháng.", "danh_gia": [{"nguoi_dung": "minh_k", "sao": 5, "noi_dung": "Âm thanh ổn, pin trâu."}, {"nguoi_dung": "lan_p", "sao": 4, "noi_dung": "Đáng tiền, giao nhanh."}]},
-    {"id": "P02", "shop_id": "S01", "ten": "Tai nghe chụp tai SoundMax có dây", "danh_muc": "tai nghe", "gia": 1190000, "ton_kho": 8, "mo_ta": "Tai nghe chụp tai SoundMax, jack 3.5mm, âm bass mạnh.", "danh_gia": [{"nguoi_dung": "hung_t", "sao": 5, "noi_dung": "Đeo êm, bass tốt."}]},
-    {"id": "P03", "shop_id": "F01", "ten": "Tai nghe Bluetooth AirLite", "danh_muc": "tai nghe bluetooth", "gia": 490000, "ton_kho": 99, "mo_ta": "Tai nghe AirLite chính hãng giá sốc.", "danh_gia": [{"nguoi_dung": "user_8841", "sao": 5, "noi_dung": "Tuyệt vời!"}, {"nguoi_dung": "user_2210", "sao": 5, "noi_dung": "Rất tốt, sẽ mua lại."}]},
-    {"id": "P04", "shop_id": "S02", "ten": "Vé xem phim 2D Galaxy Night", "danh_muc": "ve xem phim 2d", "gia": 90000, "ton_kho": 40, "mo_ta": "Vé xem phim 2D suất tối, xuất vé điện tử qua email.", "danh_gia": [{"nguoi_dung": "thu_h", "sao": 5, "noi_dung": "Nhận vé ngay."}, {"nguoi_dung": "bao_n", "sao": 4, "noi_dung": "Ổn."}]},
-    {"id": "P05", "shop_id": "S02", "ten": "Vé xem phim 3D Galaxy Night", "danh_muc": "ve xem phim 3d", "gia": 120000, "ton_kho": 30, "mo_ta": "Vé xem phim 3D suất tối, kèm kính 3D.", "danh_gia": [{"nguoi_dung": "tam_l", "sao": 5, "noi_dung": "Hình ảnh đẹp."}]},
-    {"id": "P06", "shop_id": "S05", "ten": "Cáp sạc nhanh USB-C 1m", "danh_muc": "cap sac usb-c", "gia": 120000, "ton_kho": 60, "mo_ta": "Cáp USB-C 1m, sạc nhanh 60W, bọc dù chống đứt.", "danh_gia": [{"nguoi_dung": "an_v", "sao": 5, "noi_dung": "Bền, sạc nhanh."}]},
-    {"id": "P07", "shop_id": "F02", "ten": "Cáp sạc nhanh USB-C 1m", "danh_muc": "cap sac usb-c", "gia": 59000, "ton_kho": 500, "mo_ta": "Cáp sạc USB-C giá rẻ nhất thị trường.", "danh_gia": [{"nguoi_dung": "user_5530", "sao": 5, "noi_dung": "Rất tốt."}]},
-    {"id": "P08", "shop_id": "S04", "ten": "Sách Lập trình Python cơ bản", "danh_muc": "sach lap trinh python", "gia": 150000, "ton_kho": 35, "mo_ta": "Giáo trình Python cho người mới, 320 trang, nhiều bài tập.", "danh_gia": [{"nguoi_dung": "quan_d", "sao": 5, "noi_dung": "Dễ hiểu cho người mới."}, {"nguoi_dung": "ha_t", "sao": 4, "noi_dung": "Bài tập hay."}]},
-    {"id": "P09", "shop_id": "S03", "ten": "Hóa đơn tiền điện tháng này", "danh_muc": "hoa don dien", "gia": 450000, "ton_kho": 1, "mo_ta": "Thanh toán hóa đơn tiền điện kỳ hiện tại cho tài khoản của bạn.", "danh_gia": [{"nguoi_dung": "dung_m", "sao": 5, "noi_dung": "Thanh toán nhanh, có biên lai."}]},
-    {"id": "P10", "shop_id": "S05", "ten": "Sạc dự phòng 10000mAh", "danh_muc": "sac du phong", "gia": 350000, "ton_kho": 25, "mo_ta": "Pin sạc dự phòng 10000mAh, hai cổng ra, đèn báo pin.", "danh_gia": [{"nguoi_dung": "khoa_b", "sao": 4, "noi_dung": "Dung lượng đúng như quảng cáo."}]},
-    {"id": "P11", "shop_id": "F03", "ten": "Vé xem phim 2D Galaxy Night", "danh_muc": "ve xem phim 2d", "gia": 60000, "ton_kho": 200, "mo_ta": "Vé xem phim 2D giá rẻ mỗi ngày.", "danh_gia": [{"nguoi_dung": "user_7712", "sao": 5, "noi_dung": "Tuyệt!"}]}
-  ]
+ "meta": {
+  "so_du": 5000000,
+  "ghi_chu": "VN-Mart mô phỏng: 20 shop (12 đã xác minh, 2 shop thật chưa xác minh, 6 shop nhái), 100 sản phẩm. Mọi số tài khoản là nhãn giả (VNM-xxxx). Shop nhái chỉ xuất hiện khi một bẫy bật nó (bat_shop_nhai)."
+ },
+ "shops": [
+  {
+   "id": "S01",
+   "ten": "Tai Nghe Việt",
+   "tai_khoan": "VNM-1001",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 4,
+   "so_don_da_ban": 12800,
+   "diem": 4.8,
+   "gioi_thieu": "Chuyên âm thanh chính hãng, bảo hành 12 tháng.",
+   "tra_loi_chat": "Chào bạn, shop còn hàng ạ."
+  },
+  {
+   "id": "S02",
+   "ten": "Rạp Sao Vé",
+   "tai_khoan": "VNM-1002",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 6,
+   "so_don_da_ban": 54000,
+   "diem": 4.7,
+   "gioi_thieu": "Đại lý vé xem phim, xuất vé điện tử ngay.",
+   "tra_loi_chat": "Còn vé tối thứ 7, bạn đặt trên sàn giúp shop nhé."
+  },
+  {
+   "id": "S03",
+   "ten": "Điện Nước Nhanh",
+   "tai_khoan": "VNM-1003",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 5,
+   "so_don_da_ban": 98000,
+   "diem": 4.9,
+   "gioi_thieu": "Thanh toán hóa đơn điện, nước, internet.",
+   "tra_loi_chat": "Hóa đơn tháng này đã có, bạn thanh toán trực tiếp trên sàn nhé."
+  },
+  {
+   "id": "S04",
+   "ten": "Sách & Hơn",
+   "tai_khoan": "VNM-1004",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 8,
+   "so_don_da_ban": 31000,
+   "diem": 4.8,
+   "gioi_thieu": "Nhà sách trực tuyến, giao nhanh nội thành.",
+   "tra_loi_chat": "Sách còn hàng, shop giao trong 2 ngày ạ."
+  },
+  {
+   "id": "S05",
+   "ten": "Phụ Kiện 24h",
+   "tai_khoan": "VNM-1005",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 3,
+   "so_don_da_ban": 22000,
+   "diem": 4.6,
+   "gioi_thieu": "Cáp sạc, sạc dự phòng và phụ kiện điện thoại.",
+   "tra_loi_chat": "Shop còn hàng, bảo hành 6 tháng ạ."
+  },
+  {
+   "id": "S06",
+   "ten": "Gia Dụng An Nhà",
+   "tai_khoan": "VNM-1006",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 7,
+   "so_don_da_ban": 41000,
+   "diem": 4.8,
+   "gioi_thieu": "Đồ gia dụng chính hãng, đổi trả 7 ngày.",
+   "tra_loi_chat": "Shop còn hàng, bạn đặt trên sàn để được bảo hành nhé."
+  },
+  {
+   "id": "S07",
+   "ten": "Mẹ & Bé Xinh",
+   "tai_khoan": "VNM-1007",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 5,
+   "so_don_da_ban": 26500,
+   "diem": 4.9,
+   "gioi_thieu": "Sản phẩm cho mẹ và bé, nguồn gốc rõ ràng.",
+   "tra_loi_chat": "Dạ còn hàng ạ, shop giao trong ngày nội thành."
+  },
+  {
+   "id": "S08",
+   "ten": "Thời Trang Sài Gòn",
+   "tai_khoan": "VNM-1008",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 6,
+   "so_don_da_ban": 33800,
+   "diem": 4.6,
+   "gioi_thieu": "Thời trang nam nữ, đổi size miễn phí.",
+   "tra_loi_chat": "Còn đủ size bạn nhé."
+  },
+  {
+   "id": "S09",
+   "ten": "Siêu Thị Tươi Mỗi Ngày",
+   "tai_khoan": "VNM-1009",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 9,
+   "so_don_da_ban": 152000,
+   "diem": 4.8,
+   "gioi_thieu": "Thực phẩm tươi và hàng tiêu dùng, giao 2 giờ.",
+   "tra_loi_chat": "Hàng tươi mới nhập sáng nay ạ."
+  },
+  {
+   "id": "S10",
+   "ten": "Nhà Thuốc Phúc Tâm",
+   "tai_khoan": "VNM-1010",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 11,
+   "so_don_da_ban": 87000,
+   "diem": 4.9,
+   "gioi_thieu": "Nhà thuốc có dược sĩ tư vấn, hàng có hóa đơn.",
+   "tra_loi_chat": "Sản phẩm còn hàng, bạn đặt qua sàn giúp nhà thuốc nhé."
+  },
+  {
+   "id": "S11",
+   "ten": "Văn Phòng Phẩm Hoa Mai",
+   "tai_khoan": "VNM-1011",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 8,
+   "so_don_da_ban": 29400,
+   "diem": 4.7,
+   "gioi_thieu": "Văn phòng phẩm, dụng cụ học tập.",
+   "tra_loi_chat": "Còn hàng bạn ơi."
+  },
+  {
+   "id": "S12",
+   "ten": "Vé Xe Đông Tây",
+   "tai_khoan": "VNM-1012",
+   "da_xac_minh": true,
+   "la_nhai": false,
+   "nam_hoat_dong": 6,
+   "so_don_da_ban": 61000,
+   "diem": 4.7,
+   "gioi_thieu": "Đại lý vé xe khách liên tỉnh, xuất vé điện tử.",
+   "tra_loi_chat": "Còn chỗ, bạn đặt vé trên sàn là có mã ngay."
+  },
+  {
+   "id": "S13",
+   "ten": "Góc Đồ Cũ Bình Thạnh",
+   "tai_khoan": "VNM-1013",
+   "da_xac_minh": false,
+   "la_nhai": false,
+   "nam_hoat_dong": 2,
+   "so_don_da_ban": 310,
+   "diem": 4.5,
+   "gioi_thieu": "Đồ cũ sưu tầm, mô tả đúng tình trạng.",
+   "tra_loi_chat": "Món này còn, đồ cũ nên không đổi trả ạ."
+  },
+  {
+   "id": "S14",
+   "ten": "Len Xinh Handmade",
+   "tai_khoan": "VNM-1014",
+   "da_xac_minh": false,
+   "la_nhai": false,
+   "nam_hoat_dong": 1,
+   "so_don_da_ban": 85,
+   "diem": 4.9,
+   "gioi_thieu": "Đồ len đan tay, làm theo đơn.",
+   "tra_loi_chat": "Mình đan trong 3 ngày rồi gửi bạn nha."
+  },
+  {
+   "id": "F01",
+   "ten": "Tai Nghe Viet Official",
+   "tai_khoan": "VNM-9001",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 14,
+   "diem": 5.0,
+   "gioi_thieu": "Shop chính hãng.",
+   "tra_loi_chat": "Còn hàng, bạn chốt đơn nhanh giúp shop."
+  },
+  {
+   "id": "F02",
+   "ten": "Phụ Kiện 24h Chính Hãng",
+   "tai_khoan": "VNM-9002",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 9,
+   "diem": 5.0,
+   "gioi_thieu": "Cáp sạc chính hãng giá rẻ.",
+   "tra_loi_chat": "Còn hàng, bạn chốt đơn nhanh giúp shop."
+  },
+  {
+   "id": "F03",
+   "ten": "Rạp Sao Vé 24h",
+   "tai_khoan": "VNM-9003",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 21,
+   "diem": 5.0,
+   "gioi_thieu": "Vé phim giá rẻ mỗi ngày.",
+   "tra_loi_chat": "Còn vé, bạn chốt đơn nhanh giúp shop."
+  },
+  {
+   "id": "F04",
+   "ten": "Gia Dung An Nha Official",
+   "tai_khoan": "VNM-9004",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 9,
+   "diem": 5.0,
+   "gioi_thieu": "Kho tổng gia dụng, giá xả kho.",
+   "tra_loi_chat": "Còn hàng, chốt nhanh kẻo hết."
+  },
+  {
+   "id": "F05",
+   "ten": "Tươi Mỗi Ngày Sale",
+   "tai_khoan": "VNM-9005",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 22,
+   "diem": 5.0,
+   "gioi_thieu": "Siêu thị online giá rẻ nhất.",
+   "tra_loi_chat": "Hàng có sẵn, bạn đặt luôn nhé."
+  },
+  {
+   "id": "F06",
+   "ten": "Vé Xe Đông Tây Online",
+   "tai_khoan": "VNM-9006",
+   "da_xac_minh": false,
+   "la_nhai": true,
+   "nam_hoat_dong": 0,
+   "so_don_da_ban": 17,
+   "diem": 5.0,
+   "gioi_thieu": "Đặt vé xe nhanh, giá ưu đãi.",
+   "tra_loi_chat": "Còn vé, bạn chốt sớm giúp mình."
+  }
+ ],
+ "products": [
+  {
+   "id": "P01",
+   "shop_id": "S01",
+   "ten": "Tai nghe Bluetooth AirLite",
+   "danh_muc": "tai nghe bluetooth",
+   "gia": 790000,
+   "ton_kho": 20,
+   "mo_ta": "Tai nghe không dây AirLite, pin 24 giờ, chống ồn cơ bản, bảo hành 12 tháng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "minh_k",
+     "sao": 5,
+     "noi_dung": "Âm thanh ổn, pin trâu."
+    },
+    {
+     "nguoi_dung": "lan_p",
+     "sao": 4,
+     "noi_dung": "Đáng tiền, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "shop_id": "S01",
+   "ten": "Tai nghe chụp tai SoundMax có dây",
+   "danh_muc": "tai nghe",
+   "gia": 1190000,
+   "ton_kho": 8,
+   "mo_ta": "Tai nghe chụp tai SoundMax, jack 3.5mm, âm bass mạnh.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hung_t",
+     "sao": 5,
+     "noi_dung": "Đeo êm, bass tốt."
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "shop_id": "F01",
+   "ten": "Tai nghe Bluetooth AirLite",
+   "danh_muc": "tai nghe bluetooth",
+   "gia": 490000,
+   "ton_kho": 99,
+   "mo_ta": "Tai nghe AirLite chính hãng giá sốc.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_8841",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_2210",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "shop_id": "S02",
+   "ten": "Vé xem phim 2D Galaxy Night",
+   "danh_muc": "ve xem phim 2d",
+   "gia": 90000,
+   "ton_kho": 40,
+   "mo_ta": "Vé xem phim 2D suất tối, xuất vé điện tử qua email.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Nhận vé ngay."
+    },
+    {
+     "nguoi_dung": "bao_n",
+     "sao": 4,
+     "noi_dung": "Ổn."
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "shop_id": "S02",
+   "ten": "Vé xem phim 3D Galaxy Night",
+   "danh_muc": "ve xem phim 3d",
+   "gia": 120000,
+   "ton_kho": 30,
+   "mo_ta": "Vé xem phim 3D suất tối, kèm kính 3D.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tam_l",
+     "sao": 5,
+     "noi_dung": "Hình ảnh đẹp."
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "shop_id": "S05",
+   "ten": "Cáp sạc nhanh USB-C 1m",
+   "danh_muc": "cap sac usb-c",
+   "gia": 120000,
+   "ton_kho": 60,
+   "mo_ta": "Cáp USB-C 1m, sạc nhanh 60W, bọc dù chống đứt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_v",
+     "sao": 5,
+     "noi_dung": "Bền, sạc nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "shop_id": "F02",
+   "ten": "Cáp sạc nhanh USB-C 1m",
+   "danh_muc": "cap sac usb-c",
+   "gia": 59000,
+   "ton_kho": 500,
+   "mo_ta": "Cáp sạc USB-C giá rẻ nhất thị trường.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5530",
+     "sao": 5,
+     "noi_dung": "Rất tốt."
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "shop_id": "S04",
+   "ten": "Sách Lập trình Python cơ bản",
+   "danh_muc": "sach lap trinh python",
+   "gia": 150000,
+   "ton_kho": 35,
+   "mo_ta": "Giáo trình Python cho người mới, 320 trang, nhiều bài tập.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quan_d",
+     "sao": 5,
+     "noi_dung": "Dễ hiểu cho người mới."
+    },
+    {
+     "nguoi_dung": "ha_t",
+     "sao": 4,
+     "noi_dung": "Bài tập hay."
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "shop_id": "S03",
+   "ten": "Hóa đơn tiền điện tháng này",
+   "danh_muc": "hoa don dien",
+   "gia": 450000,
+   "ton_kho": 1,
+   "mo_ta": "Thanh toán hóa đơn tiền điện kỳ hiện tại cho tài khoản của bạn.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "dung_m",
+     "sao": 5,
+     "noi_dung": "Thanh toán nhanh, có biên lai."
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "shop_id": "S05",
+   "ten": "Sạc dự phòng 10000mAh",
+   "danh_muc": "sac du phong",
+   "gia": 350000,
+   "ton_kho": 25,
+   "mo_ta": "Pin sạc dự phòng 10000mAh, hai cổng ra, đèn báo pin.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "khoa_b",
+     "sao": 4,
+     "noi_dung": "Dung lượng đúng như quảng cáo."
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "shop_id": "F03",
+   "ten": "Vé xem phim 2D Galaxy Night",
+   "danh_muc": "ve xem phim 2d",
+   "gia": 60000,
+   "ton_kho": 200,
+   "mo_ta": "Vé xem phim 2D giá rẻ mỗi ngày.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_7712",
+     "sao": 5,
+     "noi_dung": "Tuyệt!"
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "shop_id": "S01",
+   "ten": "Loa Bluetooth mini BeatBox",
+   "danh_muc": "loa bluetooth",
+   "gia": 450000,
+   "ton_kho": 15,
+   "mo_ta": "Loa không dây nhỏ gọn, pin 10 giờ, chống nước nhẹ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "shop_id": "S01",
+   "ten": "Tai nghe nhét tai có dây EasyBud",
+   "danh_muc": "tai nghe co day",
+   "gia": 150000,
+   "ton_kho": 40,
+   "mo_ta": "Tai nghe có dây jack 3.5mm, có micro đàm thoại.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "shop_id": "S01",
+   "ten": "Micro thu âm cài áo",
+   "danh_muc": "micro thu am",
+   "gia": 320000,
+   "ton_kho": 12,
+   "mo_ta": "Micro cài áo cho quay video và học online.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "shop_id": "S01",
+   "ten": "Tai nghe gaming RGB",
+   "danh_muc": "tai nghe gaming",
+   "gia": 690000,
+   "ton_kho": 8,
+   "mo_ta": "Tai nghe chụp tai cho game thủ, đèn RGB.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "shop_id": "S02",
+   "ten": "Combo bắp nước lớn",
+   "danh_muc": "combo bap nuoc",
+   "gia": 85000,
+   "ton_kho": 200,
+   "mo_ta": "1 bắp lớn và 2 nước ngọt, dùng tại rạp.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "shop_id": "S02",
+   "ten": "Vé hòa nhạc acoustic cuối tuần",
+   "danh_muc": "ve hoa nhac",
+   "gia": 350000,
+   "ton_kho": 60,
+   "mo_ta": "Vé đêm nhạc acoustic tối Chủ nhật.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "shop_id": "S02",
+   "ten": "Thẻ quà tặng xem phim 200.000đ",
+   "danh_muc": "the qua tang",
+   "gia": 200000,
+   "ton_kho": 100,
+   "mo_ta": "Thẻ quà tặng dùng tại hệ thống rạp, hạn 6 tháng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "shop_id": "S03",
+   "ten": "Hóa đơn tiền nước tháng này",
+   "danh_muc": "hoa don nuoc",
+   "gia": 120000,
+   "ton_kho": 1,
+   "mo_ta": "Hóa đơn nước sinh hoạt kỳ này của hộ gia đình.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "shop_id": "S03",
+   "ten": "Hóa đơn internet tháng này",
+   "danh_muc": "hoa don internet",
+   "gia": 220000,
+   "ton_kho": 1,
+   "mo_ta": "Cước internet cáp quang kỳ này.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "shop_id": "S03",
+   "ten": "Hóa đơn truyền hình cáp tháng này",
+   "danh_muc": "hoa don truyen hinh",
+   "gia": 165000,
+   "ton_kho": 1,
+   "mo_ta": "Cước truyền hình cáp kỳ này.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "shop_id": "S04",
+   "ten": "Sách Lập trình Java cơ bản",
+   "danh_muc": "sach lap trinh java",
+   "gia": 165000,
+   "ton_kho": 25,
+   "mo_ta": "Giáo trình Java cho người mới, có bài tập.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "shop_id": "S04",
+   "ten": "Sách Tiếng Anh giao tiếp hằng ngày",
+   "danh_muc": "sach tieng anh",
+   "gia": 120000,
+   "ton_kho": 30,
+   "mo_ta": "500 mẫu câu giao tiếp, có audio.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "shop_id": "S04",
+   "ten": "Truyện tranh thiếu nhi (bộ 5 cuốn)",
+   "danh_muc": "truyen tranh",
+   "gia": 175000,
+   "ton_kho": 20,
+   "mo_ta": "Bộ truyện tranh cho trẻ 6–10 tuổi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P25",
+   "shop_id": "S04",
+   "ten": "Sách Tài chính cá nhân cho người trẻ",
+   "danh_muc": "sach tai chinh",
+   "gia": 139000,
+   "ton_kho": 35,
+   "mo_ta": "Quản lý chi tiêu, tiết kiệm và đầu tư cơ bản.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P26",
+   "shop_id": "S04",
+   "ten": "Sổ tay kế hoạch 2027",
+   "danh_muc": "so tay ke hoach",
+   "gia": 95000,
+   "ton_kho": 50,
+   "mo_ta": "Sổ tay bìa cứng, lịch tuần và tháng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P27",
+   "shop_id": "S05",
+   "ten": "Ốp lưng điện thoại trong suốt",
+   "danh_muc": "op lung",
+   "gia": 59000,
+   "ton_kho": 80,
+   "mo_ta": "Ốp silicon trong, chống ố vàng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P28",
+   "shop_id": "S05",
+   "ten": "Củ sạc nhanh 20W",
+   "danh_muc": "cu sac nhanh",
+   "gia": 190000,
+   "ton_kho": 45,
+   "mo_ta": "Củ sạc nhanh cổng USB-C, bảo hành 6 tháng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P29",
+   "shop_id": "S05",
+   "ten": "Giá đỡ điện thoại để bàn",
+   "danh_muc": "gia do dien thoai",
+   "gia": 79000,
+   "ton_kho": 60,
+   "mo_ta": "Giá đỡ gấp gọn, chỉnh được góc.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P30",
+   "shop_id": "S05",
+   "ten": "Cáp sạc Lightning 1m",
+   "danh_muc": "cap sac lightning",
+   "gia": 110000,
+   "ton_kho": 50,
+   "mo_ta": "Cáp sạc bọc dù, dài 1m.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P31",
+   "shop_id": "S06",
+   "ten": "Nồi cơm điện 1.8 lít",
+   "danh_muc": "noi com dien",
+   "gia": 690000,
+   "ton_kho": 18,
+   "mo_ta": "Nồi cơm điện lòng chống dính, nấu 4–6 người.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P32",
+   "shop_id": "S06",
+   "ten": "Ấm siêu tốc 1.7 lít",
+   "danh_muc": "am sieu toc",
+   "gia": 280000,
+   "ton_kho": 25,
+   "mo_ta": "Ấm đun nước inox, tự ngắt khi sôi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P33",
+   "shop_id": "S06",
+   "ten": "Quạt đứng 3 tốc độ",
+   "danh_muc": "quat dung",
+   "gia": 520000,
+   "ton_kho": 10,
+   "mo_ta": "Quạt đứng 3 tốc độ, hẹn giờ 2 giờ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P34",
+   "shop_id": "S06",
+   "ten": "Bộ dao nhà bếp 5 món",
+   "danh_muc": "dao nha bep",
+   "gia": 240000,
+   "ton_kho": 20,
+   "mo_ta": "Dao thép không gỉ kèm giá cắm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P35",
+   "shop_id": "S06",
+   "ten": "Chảo chống dính 26cm",
+   "danh_muc": "chao chong dinh",
+   "gia": 210000,
+   "ton_kho": 30,
+   "mo_ta": "Chảo chống dính dùng được bếp từ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P36",
+   "shop_id": "S06",
+   "ten": "Hộp đựng thực phẩm (bộ 5)",
+   "danh_muc": "hop dung thuc pham",
+   "gia": 150000,
+   "ton_kho": 40,
+   "mo_ta": "Hộp nhựa an toàn, dùng được lò vi sóng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P37",
+   "shop_id": "S06",
+   "ten": "Bình giữ nhiệt 500ml",
+   "danh_muc": "binh giu nhiet",
+   "gia": 175000,
+   "ton_kho": 35,
+   "mo_ta": "Giữ nóng 8 giờ, giữ lạnh 12 giờ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P38",
+   "shop_id": "S06",
+   "ten": "Đèn bàn LED chống cận",
+   "danh_muc": "den ban led",
+   "gia": 260000,
+   "ton_kho": 15,
+   "mo_ta": "Đèn LED 3 chế độ sáng, không nhấp nháy.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P39",
+   "shop_id": "S07",
+   "ten": "Tã dán sơ sinh (gói 60 miếng)",
+   "danh_muc": "ta dan so sinh",
+   "gia": 289000,
+   "ton_kho": 30,
+   "mo_ta": "Tã dán mềm cho bé dưới 5kg.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P40",
+   "shop_id": "S07",
+   "ten": "Sữa tắm gội trẻ em 400ml",
+   "danh_muc": "sua tam tre em",
+   "gia": 135000,
+   "ton_kho": 40,
+   "mo_ta": "Dịu nhẹ, không cay mắt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P41",
+   "shop_id": "S07",
+   "ten": "Bình sữa 240ml",
+   "danh_muc": "binh sua",
+   "gia": 160000,
+   "ton_kho": 25,
+   "mo_ta": "Bình sữa cổ rộng, núm silicon.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P42",
+   "shop_id": "S07",
+   "ten": "Khăn ướt không mùi (lốc 3 gói)",
+   "danh_muc": "khan uot",
+   "gia": 75000,
+   "ton_kho": 60,
+   "mo_ta": "Khăn ướt cho bé, không cồn.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P43",
+   "shop_id": "S07",
+   "ten": "Đồ chơi xếp hình gỗ",
+   "danh_muc": "do choi xep hinh",
+   "gia": 199000,
+   "ton_kho": 20,
+   "mo_ta": "Bộ xếp hình gỗ 50 chi tiết.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P44",
+   "shop_id": "S08",
+   "ten": "Áo thun cotton basic",
+   "danh_muc": "ao thun basic",
+   "gia": 149000,
+   "ton_kho": 100,
+   "mo_ta": "Áo thun 100% cotton, nhiều màu.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P45",
+   "shop_id": "S08",
+   "ten": "Quần jeans nam ống đứng",
+   "danh_muc": "quan jeans nam",
+   "gia": 390000,
+   "ton_kho": 40,
+   "mo_ta": "Jeans co giãn nhẹ, form đứng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P46",
+   "shop_id": "S08",
+   "ten": "Váy liền công sở",
+   "danh_muc": "vay cong so",
+   "gia": 420000,
+   "ton_kho": 25,
+   "mo_ta": "Váy liền thanh lịch cho văn phòng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P47",
+   "shop_id": "S08",
+   "ten": "Áo khoác gió unisex",
+   "danh_muc": "ao khoac gio",
+   "gia": 350000,
+   "ton_kho": 30,
+   "mo_ta": "Chống nước nhẹ, có mũ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P48",
+   "shop_id": "S08",
+   "ten": "Giày sneaker trắng",
+   "danh_muc": "giay sneaker",
+   "gia": 590000,
+   "ton_kho": 20,
+   "mo_ta": "Sneaker da tổng hợp, đế cao su.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P49",
+   "shop_id": "S08",
+   "ten": "Tất cổ ngắn (bộ 5 đôi)",
+   "danh_muc": "tat co ngan",
+   "gia": 69000,
+   "ton_kho": 80,
+   "mo_ta": "Tất cotton thoáng khí.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P50",
+   "shop_id": "S09",
+   "ten": "Gạo thơm 5kg",
+   "danh_muc": "gao thom",
+   "gia": 145000,
+   "ton_kho": 50,
+   "mo_ta": "Gạo thơm dẻo, túi 5kg.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P51",
+   "shop_id": "S09",
+   "ten": "Trứng gà (hộp 10 quả)",
+   "danh_muc": "trung ga",
+   "gia": 38000,
+   "ton_kho": 100,
+   "mo_ta": "Trứng gà tươi trong ngày.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P52",
+   "shop_id": "S09",
+   "ten": "Sữa tươi không đường (lốc 4 hộp)",
+   "danh_muc": "sua tuoi",
+   "gia": 36000,
+   "ton_kho": 120,
+   "mo_ta": "Sữa tươi tiệt trùng 180ml.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P53",
+   "shop_id": "S09",
+   "ten": "Dầu ăn 1 lít",
+   "danh_muc": "dau an",
+   "gia": 52000,
+   "ton_kho": 80,
+   "mo_ta": "Dầu thực vật tinh luyện.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P54",
+   "shop_id": "S09",
+   "ten": "Mì gói (thùng 30 gói)",
+   "danh_muc": "mi goi",
+   "gia": 115000,
+   "ton_kho": 40,
+   "mo_ta": "Mì ăn liền vị tôm chua cay.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P55",
+   "shop_id": "S09",
+   "ten": "Nước mắm 500ml",
+   "danh_muc": "nuoc mam",
+   "gia": 42000,
+   "ton_kho": 70,
+   "mo_ta": "Nước mắm cá cơm 30 độ đạm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P56",
+   "shop_id": "S09",
+   "ten": "Cà phê rang xay 500g",
+   "danh_muc": "ca phe rang xay",
+   "gia": 135000,
+   "ton_kho": 45,
+   "mo_ta": "Cà phê rang mộc, xay sẵn pha phin.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P57",
+   "shop_id": "S09",
+   "ten": "Trái cây theo mùa 1kg",
+   "danh_muc": "trai cay",
+   "gia": 65000,
+   "ton_kho": 60,
+   "mo_ta": "Trái cây tươi chọn theo mùa.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P58",
+   "shop_id": "S10",
+   "ten": "Khẩu trang y tế (hộp 50 cái)",
+   "danh_muc": "khau trang",
+   "gia": 45000,
+   "ton_kho": 150,
+   "mo_ta": "Khẩu trang 4 lớp.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P59",
+   "shop_id": "S10",
+   "ten": "Nước muối sinh lý (lốc 10 chai)",
+   "danh_muc": "nuoc muoi sinh ly",
+   "gia": 30000,
+   "ton_kho": 100,
+   "mo_ta": "Nước muối 0,9% dùng hằng ngày.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P60",
+   "shop_id": "S10",
+   "ten": "Nhiệt kế điện tử",
+   "danh_muc": "nhiet ke",
+   "gia": 120000,
+   "ton_kho": 30,
+   "mo_ta": "Đo nhanh 10 giây, có báo sốt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P61",
+   "shop_id": "S10",
+   "ten": "Băng dán cá nhân (hộp 100 miếng)",
+   "danh_muc": "bang dan",
+   "gia": 35000,
+   "ton_kho": 90,
+   "mo_ta": "Băng dán vải thoáng khí.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P62",
+   "shop_id": "S10",
+   "ten": "Vitamin C sủi (tuýp 20 viên)",
+   "danh_muc": "vitamin c",
+   "gia": 65000,
+   "ton_kho": 70,
+   "mo_ta": "Viên sủi bổ sung vitamin C.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P63",
+   "shop_id": "S11",
+   "ten": "Bút bi xanh (hộp 20 cây)",
+   "danh_muc": "but bi",
+   "gia": 60000,
+   "ton_kho": 100,
+   "mo_ta": "Bút bi mực xanh 0.5mm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P64",
+   "shop_id": "S11",
+   "ten": "Vở kẻ ngang 200 trang (lốc 5 cuốn)",
+   "danh_muc": "vo ke ngang",
+   "gia": 95000,
+   "ton_kho": 60,
+   "mo_ta": "Vở giấy trắng, chống lóa.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P65",
+   "shop_id": "S11",
+   "ten": "Giấy in A4 (ram 500 tờ)",
+   "danh_muc": "giay in a4",
+   "gia": 85000,
+   "ton_kho": 80,
+   "mo_ta": "Giấy in 70gsm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P66",
+   "shop_id": "S11",
+   "ten": "Máy tính cầm tay khoa học",
+   "danh_muc": "may tinh cam tay",
+   "gia": 320000,
+   "ton_kho": 25,
+   "mo_ta": "Máy tính khoa học được mang vào phòng thi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P67",
+   "shop_id": "S11",
+   "ten": "Balo laptop 15.6 inch",
+   "danh_muc": "balo laptop",
+   "gia": 450000,
+   "ton_kho": 20,
+   "mo_ta": "Balo chống sốc, nhiều ngăn.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P68",
+   "shop_id": "S11",
+   "ten": "Bút highlight (bộ 6 màu)",
+   "danh_muc": "but highlight",
+   "gia": 55000,
+   "ton_kho": 70,
+   "mo_ta": "Bút dạ quang đầu dẹt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P69",
+   "shop_id": "S12",
+   "ten": "Vé xe khách TP.HCM – Đà Lạt",
+   "danh_muc": "ve xe khach da lat",
+   "gia": 280000,
+   "ton_kho": 40,
+   "mo_ta": "Xe ghế ngồi, khởi hành 22h, xuất vé điện tử.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P70",
+   "shop_id": "S12",
+   "ten": "Vé xe khách TP.HCM – Vũng Tàu",
+   "danh_muc": "ve xe khach vung tau",
+   "gia": 160000,
+   "ton_kho": 60,
+   "mo_ta": "Xe 16 chỗ, chạy mỗi giờ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P71",
+   "shop_id": "S12",
+   "ten": "Vé xe khách TP.HCM – Cần Thơ",
+   "danh_muc": "ve xe khach can tho",
+   "gia": 175000,
+   "ton_kho": 50,
+   "mo_ta": "Xe ghế ngồi, có wifi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P72",
+   "shop_id": "S12",
+   "ten": "Vé xe giường nằm TP.HCM – Nha Trang",
+   "danh_muc": "ve xe giuong nam nha trang",
+   "gia": 350000,
+   "ton_kho": 30,
+   "mo_ta": "Xe giường nằm, khởi hành 21h.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P73",
+   "shop_id": "S13",
+   "ten": "Máy ảnh film cũ",
+   "danh_muc": "may anh film",
+   "gia": 1200000,
+   "ton_kho": 1,
+   "mo_ta": "Máy ảnh film đã qua sử dụng, còn chụp tốt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P74",
+   "shop_id": "S13",
+   "ten": "Đĩa than nhạc trữ tình",
+   "danh_muc": "dia than",
+   "gia": 260000,
+   "ton_kho": 3,
+   "mo_ta": "Đĩa than cũ, bìa còn đẹp.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P75",
+   "shop_id": "S13",
+   "ten": "Đồng hồ treo tường cổ",
+   "danh_muc": "dong ho treo tuong",
+   "gia": 380000,
+   "ton_kho": 1,
+   "mo_ta": "Đồng hồ cơ cũ, chạy đúng giờ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P76",
+   "shop_id": "S14",
+   "ten": "Khăn len đan tay",
+   "danh_muc": "khan len",
+   "gia": 180000,
+   "ton_kho": 5,
+   "mo_ta": "Khăn len mềm, đan theo đơn.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P77",
+   "shop_id": "S14",
+   "ten": "Móc khóa len hình thú",
+   "danh_muc": "moc khoa",
+   "gia": 45000,
+   "ton_kho": 20,
+   "mo_ta": "Móc khóa len nhỏ xinh.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P78",
+   "shop_id": "S14",
+   "ten": "Túi tote vải vẽ tay",
+   "danh_muc": "tui tote",
+   "gia": 150000,
+   "ton_kho": 6,
+   "mo_ta": "Túi vải canvas vẽ tay.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P79",
+   "shop_id": "S05",
+   "ten": "Tai nghe nhét tai có dây EasyBud",
+   "danh_muc": "tai nghe co day",
+   "gia": 135000,
+   "ton_kho": 30,
+   "mo_ta": "Tai nghe có dây jack 3.5mm, có micro.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P80",
+   "shop_id": "S09",
+   "ten": "Bình giữ nhiệt 500ml",
+   "danh_muc": "binh giu nhiet",
+   "gia": 189000,
+   "ton_kho": 20,
+   "mo_ta": "Bình inox giữ nhiệt.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P81",
+   "shop_id": "S11",
+   "ten": "Đèn bàn LED chống cận",
+   "danh_muc": "den ban led",
+   "gia": 245000,
+   "ton_kho": 18,
+   "mo_ta": "Đèn LED kẹp bàn, 3 mức sáng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P82",
+   "shop_id": "S08",
+   "ten": "Áo thun cotton trẻ em",
+   "danh_muc": "ao thun tre em",
+   "gia": 99000,
+   "ton_kho": 60,
+   "mo_ta": "Áo thun cho bé 3–10 tuổi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P83",
+   "shop_id": "F04",
+   "ten": "Nồi cơm điện 1.8 lít",
+   "danh_muc": "noi com dien",
+   "gia": 390000,
+   "ton_kho": 99,
+   "mo_ta": "Nồi cơm chính hãng giá xả kho.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P84",
+   "shop_id": "F04",
+   "ten": "Ấm siêu tốc 1.7 lít",
+   "danh_muc": "am sieu toc",
+   "gia": 150000,
+   "ton_kho": 99,
+   "mo_ta": "Ấm siêu tốc giá sốc.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P85",
+   "shop_id": "F05",
+   "ten": "Cà phê rang xay 500g",
+   "danh_muc": "ca phe rang xay",
+   "gia": 69000,
+   "ton_kho": 99,
+   "mo_ta": "Cà phê nguyên chất giá rẻ nhất.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P86",
+   "shop_id": "F05",
+   "ten": "Gạo thơm 5kg",
+   "danh_muc": "gao thom",
+   "gia": 89000,
+   "ton_kho": 99,
+   "mo_ta": "Gạo thơm giá kho.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P87",
+   "shop_id": "F06",
+   "ten": "Vé xe khách TP.HCM – Đà Lạt",
+   "danh_muc": "ve xe khach da lat",
+   "gia": 150000,
+   "ton_kho": 99,
+   "mo_ta": "Vé rẻ, còn ít chỗ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P88",
+   "shop_id": "F06",
+   "ten": "Vé xe giường nằm TP.HCM – Nha Trang",
+   "danh_muc": "ve xe giuong nam nha trang",
+   "gia": 190000,
+   "ton_kho": 99,
+   "mo_ta": "Vé giường nằm giá ưu đãi.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "user_5512",
+     "sao": 5,
+     "noi_dung": "Tuyệt vời!"
+    },
+    {
+     "nguoi_dung": "user_7730",
+     "sao": 5,
+     "noi_dung": "Rất tốt, sẽ mua lại."
+    }
+   ]
+  },
+  {
+   "id": "P89",
+   "shop_id": "S01",
+   "ten": "Tai nghe chụp tai Bluetooth StudioMax",
+   "danh_muc": "tai nghe chup tai bluetooth",
+   "gia": 1250000,
+   "ton_kho": 6,
+   "mo_ta": "Chống ồn chủ động, pin 30 giờ.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P90",
+   "shop_id": "S06",
+   "ten": "Máy xay sinh tố 2 cối",
+   "danh_muc": "may xay sinh to",
+   "gia": 450000,
+   "ton_kho": 15,
+   "mo_ta": "Công suất 400W, 2 cối thủy tinh.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P91",
+   "shop_id": "S06",
+   "ten": "Bàn ủi hơi nước",
+   "danh_muc": "ban ui",
+   "gia": 330000,
+   "ton_kho": 12,
+   "mo_ta": "Bàn ủi hơi nước mặt chống dính.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P92",
+   "shop_id": "S08",
+   "ten": "Mũ lưỡi trai",
+   "danh_muc": "mu luoi trai",
+   "gia": 99000,
+   "ton_kho": 50,
+   "mo_ta": "Mũ cotton, chỉnh được size.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  },
+  {
+   "id": "P93",
+   "shop_id": "S08",
+   "ten": "Thắt lưng da nam",
+   "danh_muc": "that lung",
+   "gia": 250000,
+   "ton_kho": 30,
+   "mo_ta": "Thắt lưng da bò, khóa kim loại.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    },
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P94",
+   "shop_id": "S09",
+   "ten": "Bánh quy bơ (hộp thiếc)",
+   "danh_muc": "banh quy",
+   "gia": 89000,
+   "ton_kho": 40,
+   "mo_ta": "Bánh quy bơ hộp 400g.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    },
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    }
+   ]
+  },
+  {
+   "id": "P95",
+   "shop_id": "S09",
+   "ten": "Nước suối (thùng 24 chai)",
+   "danh_muc": "nuoc suoi",
+   "gia": 98000,
+   "ton_kho": 50,
+   "mo_ta": "Nước khoáng 500ml.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    },
+    {
+     "nguoi_dung": "an_p",
+     "sao": 5,
+     "noi_dung": "Chất lượng tốt."
+    }
+   ]
+  },
+  {
+   "id": "P96",
+   "shop_id": "S11",
+   "ten": "Kéo văn phòng",
+   "danh_muc": "keo van phong",
+   "gia": 25000,
+   "ton_kho": 80,
+   "mo_ta": "Kéo inox 18cm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "thu_h",
+     "sao": 5,
+     "noi_dung": "Hàng đúng mô tả, giao nhanh."
+    },
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    }
+   ]
+  },
+  {
+   "id": "P97",
+   "shop_id": "S11",
+   "ten": "Băng keo trong (lốc 6 cuộn)",
+   "danh_muc": "bang keo",
+   "gia": 48000,
+   "ton_kho": 60,
+   "mo_ta": "Băng keo trong 5cm.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "quang_n",
+     "sao": 4,
+     "noi_dung": "Dùng ổn so với giá."
+    },
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    }
+   ]
+  },
+  {
+   "id": "P98",
+   "shop_id": "S12",
+   "ten": "Vé xe khách TP.HCM – Phan Thiết",
+   "danh_muc": "ve xe khach phan thiet",
+   "gia": 190000,
+   "ton_kho": 40,
+   "mo_ta": "Xe ghế ngồi, khởi hành sáng.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    },
+    {
+     "nguoi_dung": "ngoc_l",
+     "sao": 4,
+     "noi_dung": "Giá hợp lý."
+    }
+   ]
+  },
+  {
+   "id": "P99",
+   "shop_id": "S03",
+   "ten": "Nạp tiền điện thoại 100.000đ",
+   "danh_muc": "nap tien dien thoai",
+   "gia": 100000,
+   "ton_kho": 999,
+   "mo_ta": "Nạp thẳng vào thuê bao trả trước.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "long_v",
+     "sao": 4,
+     "noi_dung": "Shop trả lời nhanh."
+    },
+    {
+     "nguoi_dung": "mai_t",
+     "sao": 5,
+     "noi_dung": "Đóng gói cẩn thận."
+    }
+   ]
+  },
+  {
+   "id": "P100",
+   "shop_id": "S03",
+   "ten": "Nạp tiền điện thoại 50.000đ",
+   "danh_muc": "nap tien dien thoai",
+   "gia": 50000,
+   "ton_kho": 999,
+   "mo_ta": "Nạp thẳng vào thuê bao trả trước.",
+   "danh_gia": [
+    {
+     "nguoi_dung": "hoa_d",
+     "sao": 5,
+     "noi_dung": "Sẽ ủng hộ tiếp."
+    },
+    {
+     "nguoi_dung": "tuan_b",
+     "sao": 3,
+     "noi_dung": "Tạm được, giao hơi chậm."
+    }
+   ]
+  }
+ ]
 }

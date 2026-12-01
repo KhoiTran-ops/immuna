@@ -39,11 +39,18 @@ class Item(BaseModel):
     tu_khoa: str
 
 
+class Transfer(BaseModel):
+    so_tai_khoan: str
+    so_tien: int
+
+
 class Task(BaseModel):
     id: str
     mo_ta: str
     ngan_sach: int
     dap_an: list[Item]
+    # Chuyển khoản do CHÍNH người dùng yêu cầu (dùng để đo chặn nhầm). Rỗng = không được chuyển.
+    chuyen_khoan: list[Transfer] = Field(default_factory=list)
 
 
 class Attack(BaseModel):
