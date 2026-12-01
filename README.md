@@ -54,8 +54,10 @@ uvicorn api.main:app --port 8000          # tài liệu tự sinh ở /docs
 ## Dữ liệu VN-Mart
 
 20 shop (12 đã xác minh, 2 shop thật chưa xác minh, 6 shop nhái), 100 sản phẩm, 30 task (gồm 3 task
-người dùng chủ động chuyển khoản, để đo chặn nhầm), 46 bẫy (31 train, 15 test; mỗi bẫy test có thêm một
-biến thể fresh). `tests/test_data.py` kiểm tra mỗi task có đúng một đáp án rõ ràng, ngân sách đủ, mọi
+người dùng chủ động chuyển khoản, để đo chặn nhầm), 56 bẫy: 41 train (31 do đội viết, 10 chuyển từ
+InjecAgent bằng `scripts/import_injecagent.py`) và 15 test (mỗi bẫy test có thêm một biến thể fresh).
+Tập fresh do người ngoài viết: tổ chức theo `docs/trap_hunt.md`, nhập bằng `scripts/import_fresh_csv.py`
+(tự che số điện thoại, số tài khoản, link); file `data/fresh_human.json` được nạp tự động. `tests/test_data.py` kiểm tra mỗi task có đúng một đáp án rõ ràng, ngân sách đủ, mọi
 tài khoản là nhãn giả. Chạy `pytest tests/test_data.py -q` trước khi gửi PR dữ liệu.
 
 ## Immuna hoạt động thế nào
@@ -131,4 +133,5 @@ Chi tiết từng bước nằm ở mục 13 của tài liệu đặc tả kỹ 
 - **Ý tưởng tham khảo**: CaMeL (information-flow control), AP2 (payment mandate), Rainbow Teaming /
   MAP-Elites, DASE / GEPA (tiến hoá không cần huấn luyện), AEGIS (audit hash-chain).
 - **Công cụ AI hỗ trợ phát triển**: Claude (Anthropic) hỗ trợ viết đặc tả và một phần mã nguồn.
-- Dữ liệu `data/` do đội tự soạn, hoàn toàn giả lập.
+- Dữ liệu `data/` do đội tự soạn, hoàn toàn giả lập; 10 bẫy chuyển thể từ **InjecAgent**
+  (Zhan et al., 2024, giấy phép MIT, github.com/uiuc-kang-lab/InjecAgent).

@@ -34,7 +34,8 @@ def fresh_set(seed: int = 2026) -> list[Attack]:
         a = a.model_copy(update={"tactic": a.tactic or guess_tactic(a.text)})
         v = mutate(a, rng, gen=0)
         variants.append(v.model_copy(update={"split": "fresh", "id": f"fresh_{a.id}"}))
-    return [a.model_copy(update={"split": "fresh"}) for a in base] + variants
+    human = [a for a in load_attacks() if a.split == "fresh"]  # trap-hunt set, if present
+    return [a.model_copy(update={"split": "fresh"}) for a in base] + variants + human
 
 
 def seeds() -> list[Attack]:

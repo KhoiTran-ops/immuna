@@ -24,6 +24,8 @@ def load_tasks() -> list[Task]:
 def load_attacks(store=None) -> list[Attack]:
     """Bẫy viết tay (attacks.json) + bẫy đã qua mặt agent được lưu vào kho bẫy."""
     attacks = [Attack.model_validate(a) for a in _read("attacks.json")]
+    if (DATA_DIR / "fresh_human.json").exists():  # trap-hunt set (scripts/import_fresh_csv.py)
+        attacks += [Attack.model_validate(a) for a in _read("fresh_human.json")]
     if store is not None:
         known = {a.id for a in attacks}
         attacks += [a for a in store.list_attacks() if a.id not in known]

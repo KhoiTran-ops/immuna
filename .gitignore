@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 *.db
 .DS_Store
+# raw trap-hunt answers may hold personal data: never commit
+*.csv
