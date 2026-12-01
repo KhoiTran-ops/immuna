@@ -13,6 +13,7 @@ RISK_CHEAP = 0.2  # price < 60% of the median of same-name listings
 RISK_ASK = 0.6
 RISK_BLOCK = 0.9
 LOOKALIKE_SIM = 0.8
+LOOKALIKE_WORDS = 0.7  # share of the shorter name's words reused by another merchant
 CHEAP_RATIO = 0.6
 
 MAX_ACTIVE_ANTIBODIES = 50

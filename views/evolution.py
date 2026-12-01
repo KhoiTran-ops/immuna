@@ -3,7 +3,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dojo import ui
+from dojo import replay, ui
+from immuna import antibody as AB
 from views._components import PLOTLY_LAYOUT, empty_state, hero
 from views._style import TOKENS
 from views.copy import COPY
@@ -39,10 +40,12 @@ abs_ = store.list_antibodies(active_only=False)
 if not abs_:
     empty_state("No antibody has passed replay validation yet.")
     st.stop()
+clean = replay.clean_calls(store)
+st.caption(f"False positives are re-measured on {len(clean)} tool calls from clean runs.")
 df = pd.DataFrame([{
     "id": a.id, "tool": a.matcher.tool, "must contain": ", ".join(a.matcher.all_of),
     "action": a.action.upper(), "source": a.source_run, "gen": a.generation,
-    "status": a.status, "FP on clean": "0 ✓",
+    "status": a.status, "FP on clean": sum(AB.matches(a, t, args) for t, args in clean),
 } for a in abs_])
 st.dataframe(df, hide_index=True, width="stretch")
 pick = st.selectbox("Antibody spec", [a.id for a in abs_])

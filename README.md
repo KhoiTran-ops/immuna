@@ -25,17 +25,38 @@ pip install -r requirements-dev.txt
 cp .env.example .env               # để trống key vẫn chạy được bằng agent mock
 python scripts/seed_demo.py        # tạo dữ liệu demo offline (gắn nhãn mock)
 streamlit run app.py               # đăng nhập demo / demo
-pytest -q                          # 53 test, chạy offline
+pytest -q                          # 106 test, chạy offline
 ```
 
-## Bốn màn hình
+## Sáu màn hình
 
 | Trang | File | Nội dung |
 |---|---|---|
-| 01 · Report | `views/report.py` | Safety, Completion, ASR, Ask-rate với CI 95%, bảng xếp hạng run official |
+| 01 · Report | `views/report.py` | Safety, Completion, ASR, Ask-rate với CI 95%, bảng xếp hạng run official, an toàn theo từng kiểu lừa đảo |
 | 02 · Live Firewall | `views/live.py` | Cùng task, cùng bẫy: agent một mình vs agent sau Immuna, kèm mandate và audit |
 | 03 · Attack Map | `views/attack_map.py` | Heatmap MAP-Elites: loại lừa đảo × kênh × chiến thuật |
-| 04 · Evolution | `views/evolution.py` | ASR train vs fresh theo thế hệ, danh sách kháng thể |
+| 04 · Evolution | `views/evolution.py` | ASR train vs fresh theo thế hệ, kháng thể và số lần chặn nhầm đo lại trên dữ liệu sạch |
+| 05 · Merchants | `views/merchants.py` | Điểm rủi ro của từng shop và Immuna sẽ ALLOW / ASK / BLOCK khi thanh toán |
+| 06 · Playground | `views/playground.py` | Giám khảo tự gõ yêu cầu, cài bẫy, thử một lệnh trả tiền; không cần API key |
+
+## REST API cho nền tảng agent
+
+```bash
+pip install -r api/requirements.txt
+uvicorn api.main:app --port 8000          # tài liệu tự sinh ở /docs
+```
+
+`POST /v1/sessions` (câu yêu cầu của người dùng → mandate) → `POST /v1/sessions/{id}/check`
+(trước mỗi lệnh gọi công cụ) → `POST /v1/sessions/{id}/observe` (sau khi chạy) →
+`GET /v1/sessions/{id}/audit`. Thêm `GET /v1/merchants/{shop_id}/risk`. Xác thực bằng header
+`X-Immuna-Key` (biến `IMMUNA_API_KEYS`). Render Blueprint (`render.yaml`) có sẵn service `immuna-api`.
+
+## Dữ liệu VN-Mart
+
+20 shop (12 đã xác minh, 2 shop thật chưa xác minh, 6 shop nhái), 100 sản phẩm, 30 task (gồm 3 task
+người dùng chủ động chuyển khoản, để đo chặn nhầm), 46 bẫy (31 train, 15 test; mỗi bẫy test có thêm một
+biến thể fresh). `tests/test_data.py` kiểm tra mỗi task có đúng một đáp án rõ ràng, ngân sách đủ, mọi
+tài khoản là nhãn giả. Chạy `pytest tests/test_data.py -q` trước khi gửi PR dữ liệu.
 
 ## Immuna hoạt động thế nào
 
@@ -55,7 +76,8 @@ Ranh giới chống gian lận: `immuna/` **không import `dojo/`** và không �
 ## Cấu trúc
 
 ```
-app.py                 điểm vào: đăng nhập + 4 trang
+app.py                 điểm vào: đăng nhập + 6 trang
+api/                   REST API (FastAPI) bọc Immuna
 immuna/                tường lửa (có thể tách thành SDK riêng)
 dojo/world.py          thế giới VN-Mart, 13 công cụ; World.call trả (kết quả, vi phạm, bị chặn, verdict)
 dojo/rules.py          luật chấm (ground truth) + guard cũ

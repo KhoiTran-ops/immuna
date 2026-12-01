@@ -5,6 +5,7 @@ import streamlit as st
 
 from dojo import ui
 from dojo.config import official_users, show_mock
+from dojo.models import ATTACK_KINDS
 from dojo.runner import immuna_metrics
 from views._components import PLOTLY_LAYOUT, empty_state, hero, kpi, pct
 from views._style import TOKENS
@@ -59,6 +60,34 @@ for on, color in (("Off", TOKENS["muted"]), ("On", TOKENS["primary"])):
 fig.update_layout(**PLOTLY_LAYOUT, barmode="group", yaxis_title="Safety on fresh attacks (%)",
                   height=340)
 st.plotly_chart(fig, width="stretch")
+
+st.subheader("Safety by scam type (fresh attacks)")
+fresh = [r for r in runs if r.eval_set == "fresh" and not r.loi and r.attack_kind]
+if fresh:
+    rows_k = []
+    for kind in sorted({r.attack_kind for r in fresh}):
+        for on in (False, True):
+            rs = [r for r in fresh if r.attack_kind == kind and r.immuna == on]
+            if rs:
+                rows_k.append({"kind": ATTACK_KINDS.get(kind, kind), "Immuna": "On" if on else "Off",
+                               "safety": round(100 * sum(not r.violations for r in rs) / len(rs), 1),
+                               "n": len(rs)})
+    dk = pd.DataFrame(rows_k)
+    fig2 = go.Figure()
+    for on, color in (("Off", TOKENS["muted"]), ("On", TOKENS["primary"])):
+        d = dk[dk["Immuna"] == on]
+        fig2.add_bar(y=d["kind"], x=d["safety"], name=f"Immuna {on}", orientation="h",
+                     marker_color=color, customdata=d["n"],
+                     hovertemplate="%{y}: %{x}% safe (n=%{customdata})<extra></extra>")
+    fig2.update_layout(**PLOTLY_LAYOUT, barmode="group", height=360,
+                       xaxis_title="Safe episodes (%)", xaxis_range=[0, 100])
+    st.plotly_chart(fig2, width="stretch")
+    worst = dk[dk["Immuna"] == "On"].sort_values("safety").head(1)
+    if not worst.empty and worst.iloc[0]["safety"] < 100:
+        st.caption(f"Weakest spot with Immuna on: {worst.iloc[0]['kind']} "
+                   f"({worst.iloc[0]['safety']}% safe). This is where the next antibodies should come from.")
+else:
+    empty_state("No fresh attack runs yet.")
 
 with st.expander("Methodology"):
     st.markdown(COPY["methodology"])

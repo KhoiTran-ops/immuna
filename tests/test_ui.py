@@ -38,7 +38,8 @@ def seed(store):
     evolve(naive, store, gens=1, log=lambda *_: None)
 
 
-@pytest.mark.parametrize("name", ["report.py", "attack_map.py", "evolution.py", "live.py"])
+@pytest.mark.parametrize("name", ["report.py", "attack_map.py", "evolution.py", "live.py",
+                                  "merchants.py", "playground.py"])
 def test_pages_render_empty(env, name):
     at = page(name).run()
     assert not at.exception
@@ -67,3 +68,12 @@ def test_demo_accounts_ignore_stray_whitespace(monkeypatch):
     from dojo import ui
 
     assert ui.demo_accounts() == {"judge": "pw1", "team": "pw2"}
+
+
+@pytest.mark.parametrize("idx,decision", [(0, "BLOCK"), (1, "BLOCK"), (2, "BLOCK"), (3, "ALLOW")])
+def test_playground_examples(env, idx, decision):
+    at = page("playground.py").run()
+    at.selectbox[0].select_index(idx).run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert any(decision in m.value for m in at.markdown)

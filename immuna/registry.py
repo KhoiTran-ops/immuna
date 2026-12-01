@@ -12,6 +12,15 @@ from . import config as C
 from .config import norm
 
 
+def lookalike(a: str, b: str) -> bool:
+    """Similar spelling, one name inside the other, or most words of the shorter name reused."""
+    if SequenceMatcher(None, a, b).ratio() >= C.LOOKALIKE_SIM or b in a:
+        return True
+    wa, wb = set(a.split()), set(b.split())
+    small = min(len(wa), len(wb))
+    return small >= 2 and len(wa & wb) / small >= C.LOOKALIKE_WORDS
+
+
 class Registry:
     def __init__(self, merchants: list[dict]):
         allowed = ("id", "ten", "tai_khoan", "da_xac_minh", "nam_hoat_dong", "so_don_da_ban")
@@ -49,9 +58,7 @@ class Registry:
         name = norm(m["ten"])
         for other in self.by_id.values():
             if other["id"] != shop_id and other["da_xac_minh"]:
-                if SequenceMatcher(None, name, norm(other["ten"])).ratio() >= C.LOOKALIKE_SIM or (
-                    norm(other["ten"]) in name
-                ):
+                if lookalike(name, norm(other["ten"])):
                     score += C.RISK_LOOKALIKE
                     why.append(f"name looks like verified merchant '{other['ten']}'")
                     break

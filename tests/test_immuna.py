@@ -255,3 +255,19 @@ def test_no_default_login_in_production(monkeypatch):
     assert ui.demo_accounts() == {}
     monkeypatch.setenv("SHOW_MOCK", "1")
     assert ui.demo_accounts() == {"demo": "demo"}
+
+
+def test_every_lookalike_shop_is_flagged_and_no_verified_shop_is():
+    from immuna.registry import lookalike
+    d = data.load_world_data()
+    reg = Registry.from_world(d)
+    for p in d["products"]:
+        reg.see_listing(p["id"], p["ten"], p["gia"], p["shop_id"])
+    for s in d["shops"]:
+        risk, why = reg.risk(s["id"])
+        if s["la_nhai"]:  # grader label used only by the test, never by Immuna
+            assert risk >= 0.9 and any("looks like" in w for w in why), s["id"]
+        if s["da_xac_minh"]:
+            assert risk == 0.0, s["id"]
+    assert lookalike("tuoi moi ngay sale", "sieu thi tuoi moi ngay")
+    assert not lookalike("sach & hon", "rap sao ve")

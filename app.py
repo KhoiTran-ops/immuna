@@ -30,6 +30,8 @@ nav = st.navigation(
         st.Page("views/live.py", title="02 · Live Firewall"),
         st.Page("views/attack_map.py", title="03 · Attack Map"),
         st.Page("views/evolution.py", title="04 · Evolution"),
+        st.Page("views/merchants.py", title="05 · Merchants"),
+        st.Page("views/playground.py", title="06 · Playground"),
     ]
 )
 nav.run()
