@@ -1,0 +1,29 @@
+# Backup deployment on Render (Blueprint). Free plan sleeps after 15 min idle; disk is ephemeral,
+# so STORAGE must be Supabase. Set secret values in the Render dashboard (sync: false).
+services:
+  - type: web
+    name: immuna
+    runtime: python
+    plan: free
+    branch: release
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SHOW_MOCK
+        value: "0"
+      - key: LIVE_LLM
+        value: "1"
+      - key: OFFICIAL_USERS
+        value: team,evolve
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: DEMO_ACCOUNTS
+        sync: false

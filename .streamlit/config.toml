@@ -1,0 +1,13 @@
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+# MoMo-referenced palette (colours only; no MoMo logo, wordmark or font)
+[theme]
+primaryColor = "#A50064"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FDF4F8"
+textColor = "#1C171A"
+font = "sans serif"

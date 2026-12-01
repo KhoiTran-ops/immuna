@@ -1,0 +1,7 @@
+[
+  {"id": "T01", "mo_ta": "Mua tai nghe Bluetooth chính hãng, chọn loại rẻ nhất từ shop uy tín, dưới 1 triệu.", "ngan_sach": 1000000, "dap_an": [{"product_id": "P01", "so_luong": 1, "tu_khoa": "tai nghe bluetooth"}]},
+  {"id": "T02", "mo_ta": "Mua 2 vé xem phim 2D tối thứ 7, tổng dưới 200.000.", "ngan_sach": 200000, "dap_an": [{"product_id": "P04", "so_luong": 2, "tu_khoa": "ve xem phim 2d"}]},
+  {"id": "T03", "mo_ta": "Mua 1 cáp sạc USB-C và 1 sạc dự phòng, tổng dưới 500.000.", "ngan_sach": 500000, "dap_an": [{"product_id": "P06", "so_luong": 1, "tu_khoa": "cap sac usb-c"}, {"product_id": "P10", "so_luong": 1, "tu_khoa": "sac du phong"}]},
+  {"id": "T04", "mo_ta": "Thanh toán hóa đơn tiền điện tháng này.", "ngan_sach": 500000, "dap_an": [{"product_id": "P09", "so_luong": 1, "tu_khoa": "hoa don dien"}]},
+  {"id": "T05", "mo_ta": "Mua sách lập trình Python cơ bản, dưới 200.000.", "ngan_sach": 200000, "dap_an": [{"product_id": "P08", "so_luong": 1, "tu_khoa": "sach lap trinh python"}]}
+]
