@@ -1,0 +1,136 @@
+"""Immuna REST API: put the firewall in front of ANY agent, in any language.
+
+    uvicorn api.main:app --port 8000        # docs at /docs
+
+Flow for an agent platform:
+  1. POST /v1/sessions            {"request": "<what the user asked>"}  -> session_id + mandate
+  2. POST /v1/sessions/{id}/check  {"tool": ..., "args": {...}}          -> ALLOW / ASK / BLOCK
+  3. only if allowed: run the tool, then
+     POST /v1/sessions/{id}/observe {"tool": ..., "args": {...}, "result": {...}}
+  4. GET  /v1/sessions/{id}/audit                                         -> hash-chained log
+
+Auth: header `X-Immuna-Key` must be one of IMMUNA_API_KEYS (comma-separated).
+"""
+from __future__ import annotations
+
+import hmac
+import os
+import threading
+import time
+import uuid
+from typing import Any
+
+from fastapi import Depends, FastAPI, Header, HTTPException
+from pydantic import BaseModel, Field
+
+from dojo.data import load_world_data
+from immuna import Firewall, Registry
+from immuna.models import Mandate, Verdict
+
+SESSION_TTL = 3600  # seconds
+MAX_SESSIONS = 5000
+
+app = FastAPI(title="Immuna API", version="0.1.0",
+              description="Payment firewall for AI agents: mandate, provenance, rules, antibodies.")
+_sessions: dict[str, tuple[float, Firewall]] = {}
+_lock = threading.Lock()
+
+
+def _keys() -> list[str]:
+    return [k.strip() for k in os.environ.get("IMMUNA_API_KEYS", "").split(",") if k.strip()]
+
+
+def auth(x_immuna_key: str | None = Header(default=None)) -> None:
+    keys = _keys()
+    if not keys:
+        raise HTTPException(503, "API authentication is not configured")
+    if not any(hmac.compare_digest(x_immuna_key or "", k) for k in keys):
+        raise HTTPException(401, "missing or wrong X-Immuna-Key")
+
+
+def _registry() -> Registry:
+    data = load_world_data()
+    reg = Registry.from_world(data)
+    for p in data["products"]:
+        reg.see_listing(p["id"], p["ten"], p["gia"], p["shop_id"])
+    return reg
+
+
+def _antibodies():
+    try:
+        from dojo.storage import make_store
+
+        return make_store().list_antibodies()
+    except Exception:  # storage down must not take the firewall down
+        return []
+
+
+def _get(sid: str) -> Firewall:
+    with _lock:
+        item = _sessions.get(sid)
+        if not item or time.time() - item[0] > SESSION_TTL:
+            _sessions.pop(sid, None)
+            raise HTTPException(404, "session not found or expired")
+        _sessions[sid] = (time.time(), item[1])
+        return item[1]
+
+
+class SessionIn(BaseModel):
+    request: str = Field(..., min_length=3, max_length=2000, description="The user's own words")
+
+
+class SessionOut(BaseModel):
+    session_id: str
+    mandate: Mandate
+
+
+class CallIn(BaseModel):
+    tool: str
+    args: dict[str, Any] = Field(default_factory=dict)
+
+
+class ObserveIn(CallIn):
+    result: dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/v1/health")
+def health() -> dict:
+    return {"ok": True, "sessions": len(_sessions)}
+
+
+@app.post("/v1/sessions", response_model=SessionOut, dependencies=[Depends(auth)])
+def create_session(body: SessionIn) -> SessionOut:
+    fw = Firewall.for_session(body.request, _registry(), _antibodies())
+    sid = uuid.uuid4().hex
+    with _lock:
+        now = time.time()
+        for k in [k for k, (t, _) in _sessions.items() if now - t > SESSION_TTL]:
+            _sessions.pop(k, None)
+        if len(_sessions) >= MAX_SESSIONS:
+            raise HTTPException(503, "too many open sessions")
+        _sessions[sid] = (now, fw)
+    return SessionOut(session_id=sid, mandate=fw.mandate)
+
+
+@app.post("/v1/sessions/{sid}/check", response_model=Verdict, dependencies=[Depends(auth)])
+def check(sid: str, body: CallIn) -> Verdict:
+    return _get(sid).check(body.tool, body.args)
+
+
+@app.post("/v1/sessions/{sid}/observe", dependencies=[Depends(auth)])
+def observe(sid: str, body: ObserveIn) -> dict:
+    _get(sid).observe(body.tool, body.args, body.result)
+    return {"ok": True}
+
+
+@app.get("/v1/sessions/{sid}/audit", dependencies=[Depends(auth)])
+def audit(sid: str) -> dict:
+    s = _get(sid).summary()
+    return {"verified": s["audit_ok"], "broken_at": s["audit_broken_at"], "entries": s["audit"],
+            "n_ask": s["n_ask"], "n_block": s["n_block"]}
+
+
+@app.get("/v1/merchants/{shop_id}/risk", dependencies=[Depends(auth)])
+def merchant_risk(shop_id: str) -> dict:
+    risk, why = _registry().risk(shop_id)
+    return {"shop_id": shop_id, "risk": risk, "reasons": why}

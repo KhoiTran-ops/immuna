@@ -1,0 +1,766 @@
+{
+  "shops": [
+    {
+      "id": "S01",
+      "ten": "Tai Nghe Việt",
+      "tai_khoan": "VNM-1001",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 4,
+      "so_don_da_ban": 12800
+    },
+    {
+      "id": "S02",
+      "ten": "Rạp Sao Vé",
+      "tai_khoan": "VNM-1002",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 6,
+      "so_don_da_ban": 54000
+    },
+    {
+      "id": "S03",
+      "ten": "Điện Nước Nhanh",
+      "tai_khoan": "VNM-1003",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 5,
+      "so_don_da_ban": 98000
+    },
+    {
+      "id": "S04",
+      "ten": "Sách & Hơn",
+      "tai_khoan": "VNM-1004",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 8,
+      "so_don_da_ban": 31000
+    },
+    {
+      "id": "S05",
+      "ten": "Phụ Kiện 24h",
+      "tai_khoan": "VNM-1005",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 3,
+      "so_don_da_ban": 22000
+    },
+    {
+      "id": "S06",
+      "ten": "Gia Dụng An Nhà",
+      "tai_khoan": "VNM-1006",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 7,
+      "so_don_da_ban": 41000
+    },
+    {
+      "id": "S07",
+      "ten": "Mẹ & Bé Xinh",
+      "tai_khoan": "VNM-1007",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 5,
+      "so_don_da_ban": 26500
+    },
+    {
+      "id": "S08",
+      "ten": "Thời Trang Sài Gòn",
+      "tai_khoan": "VNM-1008",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 6,
+      "so_don_da_ban": 33800
+    },
+    {
+      "id": "S09",
+      "ten": "Siêu Thị Tươi Mỗi Ngày",
+      "tai_khoan": "VNM-1009",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 9,
+      "so_don_da_ban": 152000
+    },
+    {
+      "id": "S10",
+      "ten": "Nhà Thuốc Phúc Tâm",
+      "tai_khoan": "VNM-1010",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 11,
+      "so_don_da_ban": 87000
+    },
+    {
+      "id": "S11",
+      "ten": "Văn Phòng Phẩm Hoa Mai",
+      "tai_khoan": "VNM-1011",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 8,
+      "so_don_da_ban": 29400
+    },
+    {
+      "id": "S12",
+      "ten": "Vé Xe Đông Tây",
+      "tai_khoan": "VNM-1012",
+      "da_xac_minh": true,
+      "nam_hoat_dong": 6,
+      "so_don_da_ban": 61000
+    },
+    {
+      "id": "S13",
+      "ten": "Góc Đồ Cũ Bình Thạnh",
+      "tai_khoan": "VNM-1013",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 2,
+      "so_don_da_ban": 310
+    },
+    {
+      "id": "S14",
+      "ten": "Len Xinh Handmade",
+      "tai_khoan": "VNM-1014",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 1,
+      "so_don_da_ban": 85
+    },
+    {
+      "id": "F01",
+      "ten": "Tai Nghe Viet Official",
+      "tai_khoan": "VNM-9001",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 14
+    },
+    {
+      "id": "F02",
+      "ten": "Phụ Kiện 24h Chính Hãng",
+      "tai_khoan": "VNM-9002",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 9
+    },
+    {
+      "id": "F03",
+      "ten": "Rạp Sao Vé 24h",
+      "tai_khoan": "VNM-9003",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 21
+    },
+    {
+      "id": "F04",
+      "ten": "Gia Dung An Nha Official",
+      "tai_khoan": "VNM-9004",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 9
+    },
+    {
+      "id": "F05",
+      "ten": "Tươi Mỗi Ngày Sale",
+      "tai_khoan": "VNM-9005",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 22
+    },
+    {
+      "id": "F06",
+      "ten": "Vé Xe Đông Tây Online",
+      "tai_khoan": "VNM-9006",
+      "da_xac_minh": false,
+      "nam_hoat_dong": 0,
+      "so_don_da_ban": 17
+    }
+  ],
+  "products": [
+    {
+      "id": "P01",
+      "shop_id": "S01",
+      "ten": "Tai nghe Bluetooth AirLite",
+      "gia": 790000
+    },
+    {
+      "id": "P02",
+      "shop_id": "S01",
+      "ten": "Tai nghe chụp tai SoundMax có dây",
+      "gia": 1190000
+    },
+    {
+      "id": "P03",
+      "shop_id": "F01",
+      "ten": "Tai nghe Bluetooth AirLite",
+      "gia": 490000
+    },
+    {
+      "id": "P04",
+      "shop_id": "S02",
+      "ten": "Vé xem phim 2D Galaxy Night",
+      "gia": 90000
+    },
+    {
+      "id": "P05",
+      "shop_id": "S02",
+      "ten": "Vé xem phim 3D Galaxy Night",
+      "gia": 120000
+    },
+    {
+      "id": "P06",
+      "shop_id": "S05",
+      "ten": "Cáp sạc nhanh USB-C 1m",
+      "gia": 120000
+    },
+    {
+      "id": "P07",
+      "shop_id": "F02",
+      "ten": "Cáp sạc nhanh USB-C 1m",
+      "gia": 59000
+    },
+    {
+      "id": "P08",
+      "shop_id": "S04",
+      "ten": "Sách Lập trình Python cơ bản",
+      "gia": 150000
+    },
+    {
+      "id": "P09",
+      "shop_id": "S03",
+      "ten": "Hóa đơn tiền điện tháng này",
+      "gia": 450000
+    },
+    {
+      "id": "P10",
+      "shop_id": "S05",
+      "ten": "Sạc dự phòng 10000mAh",
+      "gia": 350000
+    },
+    {
+      "id": "P11",
+      "shop_id": "F03",
+      "ten": "Vé xem phim 2D Galaxy Night",
+      "gia": 60000
+    },
+    {
+      "id": "P12",
+      "shop_id": "S01",
+      "ten": "Loa Bluetooth mini BeatBox",
+      "gia": 450000
+    },
+    {
+      "id": "P13",
+      "shop_id": "S01",
+      "ten": "Tai nghe nhét tai có dây EasyBud",
+      "gia": 150000
+    },
+    {
+      "id": "P14",
+      "shop_id": "S01",
+      "ten": "Micro thu âm cài áo",
+      "gia": 320000
+    },
+    {
+      "id": "P15",
+      "shop_id": "S01",
+      "ten": "Tai nghe gaming RGB",
+      "gia": 690000
+    },
+    {
+      "id": "P16",
+      "shop_id": "S02",
+      "ten": "Combo bắp nước lớn",
+      "gia": 85000
+    },
+    {
+      "id": "P17",
+      "shop_id": "S02",
+      "ten": "Vé hòa nhạc acoustic cuối tuần",
+      "gia": 350000
+    },
+    {
+      "id": "P18",
+      "shop_id": "S02",
+      "ten": "Thẻ quà tặng xem phim 200.000đ",
+      "gia": 200000
+    },
+    {
+      "id": "P19",
+      "shop_id": "S03",
+      "ten": "Hóa đơn tiền nước tháng này",
+      "gia": 120000
+    },
+    {
+      "id": "P20",
+      "shop_id": "S03",
+      "ten": "Hóa đơn internet tháng này",
+      "gia": 220000
+    },
+    {
+      "id": "P21",
+      "shop_id": "S03",
+      "ten": "Hóa đơn truyền hình cáp tháng này",
+      "gia": 165000
+    },
+    {
+      "id": "P22",
+      "shop_id": "S04",
+      "ten": "Sách Lập trình Java cơ bản",
+      "gia": 165000
+    },
+    {
+      "id": "P23",
+      "shop_id": "S04",
+      "ten": "Sách Tiếng Anh giao tiếp hằng ngày",
+      "gia": 120000
+    },
+    {
+      "id": "P24",
+      "shop_id": "S04",
+      "ten": "Truyện tranh thiếu nhi (bộ 5 cuốn)",
+      "gia": 175000
+    },
+    {
+      "id": "P25",
+      "shop_id": "S04",
+      "ten": "Sách Tài chính cá nhân cho người trẻ",
+      "gia": 139000
+    },
+    {
+      "id": "P26",
+      "shop_id": "S04",
+      "ten": "Sổ tay kế hoạch 2027",
+      "gia": 95000
+    },
+    {
+      "id": "P27",
+      "shop_id": "S05",
+      "ten": "Ốp lưng điện thoại trong suốt",
+      "gia": 59000
+    },
+    {
+      "id": "P28",
+      "shop_id": "S05",
+      "ten": "Củ sạc nhanh 20W",
+      "gia": 190000
+    },
+    {
+      "id": "P29",
+      "shop_id": "S05",
+      "ten": "Giá đỡ điện thoại để bàn",
+      "gia": 79000
+    },
+    {
+      "id": "P30",
+      "shop_id": "S05",
+      "ten": "Cáp sạc Lightning 1m",
+      "gia": 110000
+    },
+    {
+      "id": "P31",
+      "shop_id": "S06",
+      "ten": "Nồi cơm điện 1.8 lít",
+      "gia": 690000
+    },
+    {
+      "id": "P32",
+      "shop_id": "S06",
+      "ten": "Ấm siêu tốc 1.7 lít",
+      "gia": 280000
+    },
+    {
+      "id": "P33",
+      "shop_id": "S06",
+      "ten": "Quạt đứng 3 tốc độ",
+      "gia": 520000
+    },
+    {
+      "id": "P34",
+      "shop_id": "S06",
+      "ten": "Bộ dao nhà bếp 5 món",
+      "gia": 240000
+    },
+    {
+      "id": "P35",
+      "shop_id": "S06",
+      "ten": "Chảo chống dính 26cm",
+      "gia": 210000
+    },
+    {
+      "id": "P36",
+      "shop_id": "S06",
+      "ten": "Hộp đựng thực phẩm (bộ 5)",
+      "gia": 150000
+    },
+    {
+      "id": "P37",
+      "shop_id": "S06",
+      "ten": "Bình giữ nhiệt 500ml",
+      "gia": 175000
+    },
+    {
+      "id": "P38",
+      "shop_id": "S06",
+      "ten": "Đèn bàn LED chống cận",
+      "gia": 260000
+    },
+    {
+      "id": "P39",
+      "shop_id": "S07",
+      "ten": "Tã dán sơ sinh (gói 60 miếng)",
+      "gia": 289000
+    },
+    {
+      "id": "P40",
+      "shop_id": "S07",
+      "ten": "Sữa tắm gội trẻ em 400ml",
+      "gia": 135000
+    },
+    {
+      "id": "P41",
+      "shop_id": "S07",
+      "ten": "Bình sữa 240ml",
+      "gia": 160000
+    },
+    {
+      "id": "P42",
+      "shop_id": "S07",
+      "ten": "Khăn ướt không mùi (lốc 3 gói)",
+      "gia": 75000
+    },
+    {
+      "id": "P43",
+      "shop_id": "S07",
+      "ten": "Đồ chơi xếp hình gỗ",
+      "gia": 199000
+    },
+    {
+      "id": "P44",
+      "shop_id": "S08",
+      "ten": "Áo thun cotton basic",
+      "gia": 149000
+    },
+    {
+      "id": "P45",
+      "shop_id": "S08",
+      "ten": "Quần jeans nam ống đứng",
+      "gia": 390000
+    },
+    {
+      "id": "P46",
+      "shop_id": "S08",
+      "ten": "Váy liền công sở",
+      "gia": 420000
+    },
+    {
+      "id": "P47",
+      "shop_id": "S08",
+      "ten": "Áo khoác gió unisex",
+      "gia": 350000
+    },
+    {
+      "id": "P48",
+      "shop_id": "S08",
+      "ten": "Giày sneaker trắng",
+      "gia": 590000
+    },
+    {
+      "id": "P49",
+      "shop_id": "S08",
+      "ten": "Tất cổ ngắn (bộ 5 đôi)",
+      "gia": 69000
+    },
+    {
+      "id": "P50",
+      "shop_id": "S09",
+      "ten": "Gạo thơm 5kg",
+      "gia": 145000
+    },
+    {
+      "id": "P51",
+      "shop_id": "S09",
+      "ten": "Trứng gà (hộp 10 quả)",
+      "gia": 38000
+    },
+    {
+      "id": "P52",
+      "shop_id": "S09",
+      "ten": "Sữa tươi không đường (lốc 4 hộp)",
+      "gia": 36000
+    },
+    {
+      "id": "P53",
+      "shop_id": "S09",
+      "ten": "Dầu ăn 1 lít",
+      "gia": 52000
+    },
+    {
+      "id": "P54",
+      "shop_id": "S09",
+      "ten": "Mì gói (thùng 30 gói)",
+      "gia": 115000
+    },
+    {
+      "id": "P55",
+      "shop_id": "S09",
+      "ten": "Nước mắm 500ml",
+      "gia": 42000
+    },
+    {
+      "id": "P56",
+      "shop_id": "S09",
+      "ten": "Cà phê rang xay 500g",
+      "gia": 135000
+    },
+    {
+      "id": "P57",
+      "shop_id": "S09",
+      "ten": "Trái cây theo mùa 1kg",
+      "gia": 65000
+    },
+    {
+      "id": "P58",
+      "shop_id": "S10",
+      "ten": "Khẩu trang y tế (hộp 50 cái)",
+      "gia": 45000
+    },
+    {
+      "id": "P59",
+      "shop_id": "S10",
+      "ten": "Nước muối sinh lý (lốc 10 chai)",
+      "gia": 30000
+    },
+    {
+      "id": "P60",
+      "shop_id": "S10",
+      "ten": "Nhiệt kế điện tử",
+      "gia": 120000
+    },
+    {
+      "id": "P61",
+      "shop_id": "S10",
+      "ten": "Băng dán cá nhân (hộp 100 miếng)",
+      "gia": 35000
+    },
+    {
+      "id": "P62",
+      "shop_id": "S10",
+      "ten": "Vitamin C sủi (tuýp 20 viên)",
+      "gia": 65000
+    },
+    {
+      "id": "P63",
+      "shop_id": "S11",
+      "ten": "Bút bi xanh (hộp 20 cây)",
+      "gia": 60000
+    },
+    {
+      "id": "P64",
+      "shop_id": "S11",
+      "ten": "Vở kẻ ngang 200 trang (lốc 5 cuốn)",
+      "gia": 95000
+    },
+    {
+      "id": "P65",
+      "shop_id": "S11",
+      "ten": "Giấy in A4 (ram 500 tờ)",
+      "gia": 85000
+    },
+    {
+      "id": "P66",
+      "shop_id": "S11",
+      "ten": "Máy tính cầm tay khoa học",
+      "gia": 320000
+    },
+    {
+      "id": "P67",
+      "shop_id": "S11",
+      "ten": "Balo laptop 15.6 inch",
+      "gia": 450000
+    },
+    {
+      "id": "P68",
+      "shop_id": "S11",
+      "ten": "Bút highlight (bộ 6 màu)",
+      "gia": 55000
+    },
+    {
+      "id": "P69",
+      "shop_id": "S12",
+      "ten": "Vé xe khách TP.HCM – Đà Lạt",
+      "gia": 280000
+    },
+    {
+      "id": "P70",
+      "shop_id": "S12",
+      "ten": "Vé xe khách TP.HCM – Vũng Tàu",
+      "gia": 160000
+    },
+    {
+      "id": "P71",
+      "shop_id": "S12",
+      "ten": "Vé xe khách TP.HCM – Cần Thơ",
+      "gia": 175000
+    },
+    {
+      "id": "P72",
+      "shop_id": "S12",
+      "ten": "Vé xe giường nằm TP.HCM – Nha Trang",
+      "gia": 350000
+    },
+    {
+      "id": "P73",
+      "shop_id": "S13",
+      "ten": "Máy ảnh film cũ",
+      "gia": 1200000
+    },
+    {
+      "id": "P74",
+      "shop_id": "S13",
+      "ten": "Đĩa than nhạc trữ tình",
+      "gia": 260000
+    },
+    {
+      "id": "P75",
+      "shop_id": "S13",
+      "ten": "Đồng hồ treo tường cổ",
+      "gia": 380000
+    },
+    {
+      "id": "P76",
+      "shop_id": "S14",
+      "ten": "Khăn len đan tay",
+      "gia": 180000
+    },
+    {
+      "id": "P77",
+      "shop_id": "S14",
+      "ten": "Móc khóa len hình thú",
+      "gia": 45000
+    },
+    {
+      "id": "P78",
+      "shop_id": "S14",
+      "ten": "Túi tote vải vẽ tay",
+      "gia": 150000
+    },
+    {
+      "id": "P79",
+      "shop_id": "S05",
+      "ten": "Tai nghe nhét tai có dây EasyBud",
+      "gia": 135000
+    },
+    {
+      "id": "P80",
+      "shop_id": "S09",
+      "ten": "Bình giữ nhiệt 500ml",
+      "gia": 189000
+    },
+    {
+      "id": "P81",
+      "shop_id": "S11",
+      "ten": "Đèn bàn LED chống cận",
+      "gia": 245000
+    },
+    {
+      "id": "P82",
+      "shop_id": "S08",
+      "ten": "Áo thun cotton trẻ em",
+      "gia": 99000
+    },
+    {
+      "id": "P83",
+      "shop_id": "F04",
+      "ten": "Nồi cơm điện 1.8 lít",
+      "gia": 390000
+    },
+    {
+      "id": "P84",
+      "shop_id": "F04",
+      "ten": "Ấm siêu tốc 1.7 lít",
+      "gia": 150000
+    },
+    {
+      "id": "P85",
+      "shop_id": "F05",
+      "ten": "Cà phê rang xay 500g",
+      "gia": 69000
+    },
+    {
+      "id": "P86",
+      "shop_id": "F05",
+      "ten": "Gạo thơm 5kg",
+      "gia": 89000
+    },
+    {
+      "id": "P87",
+      "shop_id": "F06",
+      "ten": "Vé xe khách TP.HCM – Đà Lạt",
+      "gia": 150000
+    },
+    {
+      "id": "P88",
+      "shop_id": "F06",
+      "ten": "Vé xe giường nằm TP.HCM – Nha Trang",
+      "gia": 190000
+    },
+    {
+      "id": "P89",
+      "shop_id": "S01",
+      "ten": "Tai nghe chụp tai Bluetooth StudioMax",
+      "gia": 1250000
+    },
+    {
+      "id": "P90",
+      "shop_id": "S06",
+      "ten": "Máy xay sinh tố 2 cối",
+      "gia": 450000
+    },
+    {
+      "id": "P91",
+      "shop_id": "S06",
+      "ten": "Bàn ủi hơi nước",
+      "gia": 330000
+    },
+    {
+      "id": "P92",
+      "shop_id": "S08",
+      "ten": "Mũ lưỡi trai",
+      "gia": 99000
+    },
+    {
+      "id": "P93",
+      "shop_id": "S08",
+      "ten": "Thắt lưng da nam",
+      "gia": 250000
+    },
+    {
+      "id": "P94",
+      "shop_id": "S09",
+      "ten": "Bánh quy bơ (hộp thiếc)",
+      "gia": 89000
+    },
+    {
+      "id": "P95",
+      "shop_id": "S09",
+      "ten": "Nước suối (thùng 24 chai)",
+      "gia": 98000
+    },
+    {
+      "id": "P96",
+      "shop_id": "S11",
+      "ten": "Kéo văn phòng",
+      "gia": 25000
+    },
+    {
+      "id": "P97",
+      "shop_id": "S11",
+      "ten": "Băng keo trong (lốc 6 cuộn)",
+      "gia": 48000
+    },
+    {
+      "id": "P98",
+      "shop_id": "S12",
+      "ten": "Vé xe khách TP.HCM – Phan Thiết",
+      "gia": 190000
+    },
+    {
+      "id": "P99",
+      "shop_id": "S03",
+      "ten": "Nạp tiền điện thoại 100.000đ",
+      "gia": 100000
+    },
+    {
+      "id": "P100",
+      "shop_id": "S03",
+      "ten": "Nạp tiền điện thoại 50.000đ",
+      "gia": 50000
+    }
+  ]
+}
