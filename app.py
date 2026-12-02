@@ -24,6 +24,7 @@ nav = st.navigation(
     [
         st.Page("views/report.py", title="Report", default=True),
         st.Page("views/merchants.py", title="Merchants"),
+        st.Page("views/smoke.py", title="Smoke tests"),
     ]
 )
 nav.run()
