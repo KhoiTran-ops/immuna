@@ -19,14 +19,19 @@ import os
 import threading
 import time
 import uuid
+from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from dojo.data import load_world_data
 from immuna import Firewall, Registry
+from immuna import config as C
 from immuna.models import Mandate, Verdict
+
+WEB_INDEX = Path(__file__).resolve().parent.parent / "web" / "index.html"
 
 SESSION_TTL = 3600  # seconds
 MAX_SESSIONS = 5000
@@ -90,6 +95,57 @@ class CallIn(BaseModel):
 
 class ObserveIn(CallIn):
     result: dict[str, Any] = Field(default_factory=dict)
+
+
+class PlaygroundIn(BaseModel):
+    request: str = Field(..., min_length=3, max_length=2000)
+    untrusted_tool: str = "doc_danh_gia"
+    untrusted_text: str = ""
+    tool: str
+    args: dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def web_home() -> HTMLResponse:
+    if not WEB_INDEX.exists():
+        raise HTTPException(404, "web UI not found")
+    return HTMLResponse(WEB_INDEX.read_text(encoding="utf-8"))
+
+
+@app.post("/api/playground", include_in_schema=False)
+def api_playground(body: PlaygroundIn) -> dict:
+    fw = Firewall.for_session(body.request, _registry(), _antibodies())
+    if body.untrusted_text.strip():
+        fw.observe(body.untrusted_tool, {"source": "playground"}, {"noi_dung": body.untrusted_text})
+    verdict = fw.check(body.tool, body.args)
+    summary = fw.summary()
+    return {
+        "mandate": fw.mandate.model_dump(),
+        "verdict": verdict.model_dump(),
+        "audit": summary["audit"],
+        "audit_ok": summary["audit_ok"],
+    }
+
+
+@app.get("/api/merchants", include_in_schema=False)
+def api_merchants() -> dict:
+    reg = _registry()
+    rows = []
+    for sid, m in reg.by_id.items():
+        risk, why = reg.risk(sid)
+        decision = "BLOCK" if risk >= C.RISK_BLOCK else "ASK" if risk >= C.RISK_ASK else "ALLOW"
+        rows.append({
+            "id": sid,
+            "merchant": m["ten"],
+            "verified": bool(m["da_xac_minh"]),
+            "years": m["nam_hoat_dong"],
+            "orders": m["so_don_da_ban"],
+            "risk": risk,
+            "decision": decision,
+            "why": "; ".join(why),
+        })
+    rows.sort(key=lambda r: r["risk"], reverse=True)
+    return {"merchants": rows}
 
 
 @app.get("/v1/health")
