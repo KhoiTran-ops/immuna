@@ -53,8 +53,10 @@ const rules = () => ({OK:T('Hành động nằm trong phạm vi cho phép.','Thi
 async function api(path, options={}) {
   let r;
   try{r=await fetch('/web-api'+path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});}catch{throw {status:0};}
-  const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw {status:r.status,detail:data.detail};
+  const isJson=(r.headers.get('content-type')||'').includes('application/json');
+  const data=isJson?await r.json().catch(()=>null):null;
+  if(!r.ok)throw {status:r.status,detail:data?.detail};
+  if(data===null)throw {status:502,detail:'API returned a non-JSON response'};
   return data;
 }
 const post=(path,body={})=>api(path,{method:'POST',body:JSON.stringify(body)});
@@ -81,7 +83,7 @@ function render(){
   updateSidebar();
   if(state.route==='reports')loadReports();
 }
-function page(){return ({overview:overview,lab:lab,merchants:merchants,reports:reports,integration:integration,settings:settings})[state.route]();}
+function page(){try{return ({overview:overview,lab:lab,merchants:merchants,reports:reports,integration:integration,settings:settings})[state.route]();}catch(err){console.error('Immuna page render failed',err);return empty('info',T('Trang này chưa tải được.','This page could not be loaded.'),T('Hãy tải lại trang. Nếu vẫn lỗi, máy chủ có thể đang gặp sự cố.','Reload the page. If it persists, the server may be unavailable.'));}}
 function pageHead(title,sub,action=''){return `<div class="page-head"><div><h1>${title}</h1><p class="page-sub">${sub}</p></div>${action?`<div class="head-actions">${action}</div>`:''}</div>`;}
 function empty(ico,title,desc,action=''){return `<div class="empty">${icon(ico)}<div><h3>${title}</h3><p>${desc}</p>${action}</div></div>`;}
 function overview(){
