@@ -117,6 +117,7 @@ class PlaygroundIn(BaseModel):
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/api/main", response_class=HTMLResponse, include_in_schema=False)
 def web_home() -> HTMLResponse:
     if not WEB_INDEX.exists():
         raise HTTPException(404, "web UI not found")
