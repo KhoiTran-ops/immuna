@@ -1,3 +1,7 @@
+## Automatic deployment through GitHub
+
+Web/API: Vercel watches main. Database: native Supabase GitHub integration applies new files in `supabase/migrations` after merge into main. Set Supabase Working directory to `.`. See `supabase/README.md` for the one-time setup and baseline checks. Do not run db/schema.sql manually for future releases. CI checks migrations in an isolated database; it never accesses production.
+
 # Dashboard Vercel + Supabase
 
 Web mới song ngữ VI/EN tại `/`: tổng quan, lab giả lập dùng lõi firewall thật, cửa hàng, báo cáo và cài đặt. Không thực hiện giao dịch tiền thật.

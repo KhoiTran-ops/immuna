@@ -1,0 +1,8 @@
+# Native Supabase GitHub integration; Working directory = .
+project_id = "immuna"
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
