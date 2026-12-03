@@ -14,3 +14,11 @@ dialog{border:1px solid #fff;background:linear-gradient(140deg,#f5f5ff,#f5edfb);
 
 .sidebar-close{display:none}
 @media(max-width:760px){.sidebar{visibility:hidden}.nav-open .sidebar{visibility:visible}.sidebar-close{display:inline-flex;position:absolute;right:10px;top:16px}.sidebar .brand{padding-right:30px}}
+
+/* UX/UI audit fixes: contrast, line length, no nested-card outer border, readable body text */
+:root{--muted:#4e4a5e}
+.workspace{border:0;box-shadow:none}
+.search kbd{color:#4a455c;background:#ffffffd0;font-size:12px}
+.page-sub{max-width:58ch;font-size:15px}
+.starter-num,.step-num,.step-index{color:#3d3556}
+.trust-item,.trust-row span,.pill,.card-foot span{font-size:13.5px}
