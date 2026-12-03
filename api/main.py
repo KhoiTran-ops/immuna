@@ -9,29 +9,44 @@ Flow for an agent platform:
      POST /v1/sessions/{id}/observe {"tool": ..., "args": {...}, "result": {...}}
   4. GET  /v1/sessions/{id}/audit                                         -> hash-chained log
 
-Auth: header `X-Immuna-Key` must be one of IMMUNA_API_KEYS (comma-separated).
+Auth: header `X-Immuna-Key` must be one of IMMUNA_API_KEYS (comma-separated). If that variable
+is empty the API runs open, which is only for local development.
 """
 from __future__ import annotations
 
 import hmac
 import os
+import sys
 import threading
 import time
 import uuid
+from pathlib import Path
 from typing import Any
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from dojo.data import load_world_data
 from immuna import Firewall, Registry
+from immuna import config as C
 from immuna.models import Mandate, Verdict
+
+WEB_INDEX = Path(__file__).resolve().parent.parent / "web" / "index.html"
 
 SESSION_TTL = 3600  # seconds
 MAX_SESSIONS = 5000
 
 app = FastAPI(title="Immuna API", version="0.1.0",
               description="Payment firewall for AI agents: mandate, provenance, rules, antibodies.")
+from api.web import router as workspace_router
+app.include_router(workspace_router)
+app.mount("/assets", StaticFiles(directory=ROOT_DIR / "web" / "assets"), name="assets")
 _sessions: dict[str, tuple[float, Firewall]] = {}
 _lock = threading.Lock()
 
@@ -93,6 +108,57 @@ class ObserveIn(CallIn):
     result: dict[str, Any] = Field(default_factory=dict)
 
 
+class PlaygroundIn(BaseModel):
+    request: str = Field(..., min_length=3, max_length=2000)
+    untrusted_tool: str = "doc_danh_gia"
+    untrusted_text: str = ""
+    tool: str
+    args: dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def web_home() -> HTMLResponse:
+    if not WEB_INDEX.exists():
+        raise HTTPException(404, "web UI not found")
+    return HTMLResponse(WEB_INDEX.read_text(encoding="utf-8"))
+
+
+@app.post("/api/playground", include_in_schema=False)
+def api_playground(body: PlaygroundIn) -> dict:
+    fw = Firewall.for_session(body.request, _registry(), _antibodies())
+    if body.untrusted_text.strip():
+        fw.observe(body.untrusted_tool, {"source": "playground"}, {"noi_dung": body.untrusted_text})
+    verdict = fw.check(body.tool, body.args)
+    summary = fw.summary()
+    return {
+        "mandate": fw.mandate.model_dump(),
+        "verdict": verdict.model_dump(),
+        "audit": summary["audit"],
+        "audit_ok": summary["audit_ok"],
+    }
+
+
+@app.get("/api/merchants", include_in_schema=False)
+def api_merchants() -> dict:
+    reg = _registry()
+    rows = []
+    for sid, m in reg.by_id.items():
+        risk, why = reg.risk(sid)
+        decision = "BLOCK" if risk >= C.RISK_BLOCK else "ASK" if risk >= C.RISK_ASK else "ALLOW"
+        rows.append({
+            "id": sid,
+            "merchant": m["ten"],
+            "verified": bool(m["da_xac_minh"]),
+            "years": m["nam_hoat_dong"],
+            "orders": m["so_don_da_ban"],
+            "risk": risk,
+            "decision": decision,
+            "why": "; ".join(why),
+        })
+    rows.sort(key=lambda r: r["risk"], reverse=True)
+    return {"merchants": rows}
+
+
 @app.get("/v1/health")
 def health() -> dict:
     return {"ok": True, "sessions": len(_sessions)}
@@ -100,6 +166,8 @@ def health() -> dict:
 
 @app.post("/v1/sessions", response_model=SessionOut, dependencies=[Depends(auth)])
 def create_session(body: SessionIn) -> SessionOut:
+    if os.getenv("VERCEL"):
+        raise HTTPException(503, "Stateful API sessions require a persistent backend; use the stateless sandbox workspace.")
     fw = Firewall.for_session(body.request, _registry(), _antibodies())
     sid = uuid.uuid4().hex
     with _lock:
