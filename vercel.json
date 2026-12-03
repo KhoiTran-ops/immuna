@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/main.py": {
+      "includeFiles": "{web/**,data/**,dojo/**,immuna/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/main" }
+  ]
+}

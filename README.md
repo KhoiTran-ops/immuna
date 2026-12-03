@@ -1,3 +1,15 @@
+# Dashboard Vercel + Supabase
+
+Web mới song ngữ VI/EN tại `/`: tổng quan, lab giả lập dùng lõi firewall thật, cửa hàng, báo cáo và cài đặt. Không thực hiện giao dịch tiền thật.
+
+Vercel Root Directory: thư mục chứa `vercel.json`, `api`, `web`, `dojo`, `immuna`. Đặt biến môi trường phía server: `SUPABASE_URL`, `SUPABASE_KEY` (service_role), `DEMO_ACCOUNTS=user:password`, `WEB_SESSION_SECRET` (ít nhất 32 ký tự ngẫu nhiên), `IMMUNA_API_KEYS`, `SHOW_MOCK=0`, `OFFICIAL_USERS=team,evolve`. Áp dụng `db/schema.sql` trong Supabase. Không đưa khóa vào frontend.
+
+Chạy local: `pip install -r api/requirements.txt`, rồi `python -m uvicorn api.main:app --port 8000`. API nhiều bước `/v1/sessions` dùng RAM được tắt trên Vercel; lab stateless và báo cáo dùng Supabase. Cần kho phiên bền vững trước khi triển khai API nhiều bước trên serverless.
+
+Các trạng thái deploy được ghi bên dưới là lịch sử của bản Streamlit, không xác nhận deployment dashboard mới.
+
+---
+
 # Immuna — kháng thể cho AI agent cầm ví
 
 Immuna là tường lửa thanh toán cho AI agent. Nó nằm giữa agent và ví. Trước khi agent thanh toán, chuyển khoản hoặc gửi tin nhắn ra ngoài, Immuna kiểm tra lệnh gọi và trả về `ALLOW`, `ASK` hoặc `BLOCK`, kèm lý do và bằng chứng.

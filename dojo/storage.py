@@ -158,14 +158,15 @@ class SQLiteStore(Store):
 class SupabaseStore(Store):
     """Bảng runs / vaccines / attacks: xem db/schema.sql. Dùng service key phía máy chủ."""
 
-    def __init__(self, url: str, key: str):
-        self.base = url.rstrip("/") + "/rest/v1"
-        self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
-
     def check_connection(self) -> None:
         """Verify read access to the tables used by the report and firewall API."""
         self._rows("runs", 1)
         self._rows("antibodies", 1)
+
+
+    def __init__(self, url: str, key: str):
+        self.base = url.rstrip("/") + "/rest/v1"
+        self.h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
 
     def _put(self, kind, id, created_at, user, model, vaccine_id, is_mock, batch_id, data):
         row = {"id": id, "created_at": created_at, "user_name": user, "model": model,
@@ -198,4 +199,6 @@ def make_store() -> Store:
     url, key = get_secret("SUPABASE_URL"), get_secret("SUPABASE_KEY")
     if url and key:
         return SupabaseStore(url, key)
+    if os.getenv("VERCEL"):
+        raise RuntimeError("SUPABASE_URL and SUPABASE_KEY are required on Vercel")
     return SQLiteStore(Path(os.environ.get("FRAUDOJO_DB") or LOCAL_DIR / "fraudojo.db"))

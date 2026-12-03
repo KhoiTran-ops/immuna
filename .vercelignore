@@ -1,0 +1,12 @@
+app.py
+views
+render.yaml
+.streamlit
+.local
+__pycache__
+*.pyc
+tests
+scripts
+docs
+.github
+requirements-dev.txt
