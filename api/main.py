@@ -44,6 +44,33 @@ MAX_SESSIONS = 5000
 
 app = FastAPI(title="Immuna API", version="0.1.0",
               description="Payment firewall for AI agents: mandate, provenance, rules, antibodies.")
+
+
+class RestoreVercelPath:
+    """Vercel rewrites every URL to /api/main; vercel.json passes the real path as ?__path=.
+
+    Without this, /web-api/* and /v1/* all reach the app as /api/main: GETs get the HTML page
+    instead of JSON and POSTs fail with 405, so the lab and merchant pages break.
+    """
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            from urllib.parse import parse_qsl, urlencode
+
+            pairs = parse_qsl(scope.get("query_string", b"").decode("latin-1"), keep_blank_values=True)
+            path = next((v for k, v in pairs if k == "__path"), None)
+            if path is not None:
+                path = "/" + path.lstrip("/")
+                rest = [(k, v) for k, v in pairs if k != "__path"]
+                scope = dict(scope, path=path, raw_path=path.encode(),
+                             query_string=urlencode(rest).encode("latin-1"))
+        await self.inner(scope, receive, send)
+
+
+app.add_middleware(RestoreVercelPath)
 from api.web import router as workspace_router
 app.include_router(workspace_router)
 app.mount("/assets", StaticFiles(directory=ROOT_DIR / "web" / "assets"), name="assets")
@@ -117,6 +144,7 @@ class PlaygroundIn(BaseModel):
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/api/main", response_class=HTMLResponse, include_in_schema=False)
 def web_home() -> HTMLResponse:
     if not WEB_INDEX.exists():
         raise HTTPException(404, "web UI not found")

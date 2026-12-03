@@ -14,3 +14,41 @@ dialog{border:1px solid #fff;background:linear-gradient(140deg,#f5f5ff,#f5edfb);
 
 .sidebar-close{display:none}
 @media(max-width:760px){.sidebar{visibility:hidden}.nav-open .sidebar{visibility:visible}.sidebar-close{display:inline-flex;position:absolute;right:10px;top:16px}.sidebar .brand{padding-right:30px}}
+
+/* UX/UI audit fixes: contrast, line length, no nested-card outer border, readable body text */
+:root{--muted:#4e4a5e}
+.workspace{border:0;box-shadow:none}
+.search kbd{color:#4a455c;background:#ffffffd0;font-size:12px}
+.page-sub{max-width:58ch;font-size:15px}
+.starter-num,.step-num,.step-index{color:#3d3556}
+.trust-item,.trust-row span,.pill,.card-foot span{font-size:13.5px}
+
+/* UX/UI audit fixes, round 2: every text >= 12px, secondary text >= 6:1 contrast, readable line length */
+:root{--ink-2:#575069}
+/* Badges ("Không dùng tiền thật", "Lõi thật · dữ liệu giả lập", "Sandbox", "VN-Mart") */
+.pill.neutral,.pill.mock{background:#e9e7f1;color:#4b4660}
+/* Field hints under the request and amount inputs */
+.field-hint{font-size:13px;line-height:1.6;color:var(--muted);max-width:65ch}
+/* Scenario cards: subtitles were 10px and pale; they explain what each choice does */
+.scenario-button{color:var(--ink-2);padding:13px 14px}
+.scenario-button strong{font-size:14px;color:#3e3752}
+.scenario-button small{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.scenario-button[aria-pressed=true] small{color:#4b4660}
+/* "Chỉ kiểm tra. Không thực thi thanh toán." next to the submit button */
+.form-submit .small-text{font-size:13px;line-height:1.5;max-width:170px;color:var(--muted)}
+/* Empty verdict panel */
+.verdict-placeholder{color:var(--ink-2)}
+.verdict-placeholder p{font-size:14px;line-height:1.75;max-width:36ch;color:var(--ink-2)}
+/* Empty history and history rows */
+.history-empty{font-size:14px;color:var(--ink-2);max-width:65ch;line-height:1.7}
+.history-content strong{font-size:13px}
+.history-content span,.history-row time{font-size:12px;color:var(--ink-2)}
+/* Other text that was 10–11px or pale elsewhere in the workspace */
+.result-facts dt,.data-table th,.merchant-cell small,.stat small,.filter-tab span,.copy-button,.detail-button,.table-count,.catalog-fact span{font-size:12px;color:var(--ink-2)}
+.evidence-list li,.verdict-hero p{color:#4b4660}
+.audit-state,.subtle-note,.mechanism-bottom,.endpoint,.setting-row p,.footer,.user-copy small,.workspace-label,.breadcrumbs{font-size:12px}
+.subtle-note,.footer,.breadcrumbs,.today,.nav-label,.workspace-label,.empty,.decision-summary p,.mechanism-panel>p,.sandbox-note,.auth-foot{color:var(--ink-2)}
+.steps p,.decision-summary p,.empty p,.starter>p,.panel-head p{font-size:13px}
+.nav-item{color:#4f4866}
+@media(max-width:760px){.scenario-list{grid-template-columns:1fr}.form-submit{flex-wrap:wrap}.form-submit .small-text{max-width:none}}
+.panel-head .pill{white-space:nowrap}
