@@ -52,3 +52,15 @@ dialog{border:1px solid #fff;background:linear-gradient(140deg,#f5f5ff,#f5edfb);
 .nav-item{color:#4f4866}
 @media(max-width:760px){.scenario-list{grid-template-columns:1fr}.form-submit{flex-wrap:wrap}.form-submit .small-text{max-width:none}}
 .panel-head .pill{white-space:nowrap}
+
+/* Typography: one family (Be Vietnam Pro) for headings and text; clearest Vietnamese diacritics */
+:root{--serif:'Be Vietnam Pro',sans-serif}
+h1,h2.display,.welcome h1,.page-head h1,.mechanism-panel h2,.starter h2,.verdict-placeholder h3,.report-empty h2,dialog h2{font-family:'Be Vietnam Pro',sans-serif;font-weight:600;letter-spacing:-.03em}
+.welcome h1{font-size:42px;line-height:1.2}
+.page-head h1{font-size:36px;line-height:1.25}
+.mechanism-panel h2,.starter h2{font-size:24px;letter-spacing:-.02em;line-height:1.35}
+.verdict-placeholder h3{font-size:21px}
+.report-empty h2,dialog h2{font-size:26px;letter-spacing:-.025em}
+.section-heading h2,.panel-head h2{font-weight:600}
+.merchant-avatar{font-family:'Be Vietnam Pro',sans-serif;font-weight:600;font-size:15px}
+@media(max-width:760px){.welcome h1{font-size:32px}.page-head h1{font-size:28px}}
